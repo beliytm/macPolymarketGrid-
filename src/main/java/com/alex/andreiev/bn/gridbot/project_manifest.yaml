@@ -1,0 +1,1599 @@
+
+
+project_name: GridBot
+project_version: 1.76-1
+project_type: Java Desktop Application (JavaFX 17+) + Binance API + SQLite/Hibernate
+description: |
+  Автоматизированная торговая система с грід-ботами для Binance.
+  Модульная архитектура (103 модуля) з JavaFX UI, SQLite БД через Hibernate,
+  інтеграцією Binance Spot API, системою подій RxJava та багатопотоковістю.
+
+entry_points:
+  - EntryPoint.java: src/main/java/com/alex/andreiev/bn/gridbot/EntryPoint.java
+  - Main.java: src/main/java/com/alex/andreiev/bn/gridbot/Main.java (ядро системи)
+  - BNGridBot.java: src/main/java/com/alex/andreiev/bn/gridbot/BNGridBot.java (JavaFX Application)
+
+# =================== ЯДРО АРХІТЕКТУРИ ===================
+
+core_modules:
+  
+  - name: Core
+    file: src/main/java/com/alex/andreiev/bn/gridbot/core/Core.java
+    type: System Core
+    priority: 0
+    responsibility: |
+      Головне ядро системи - Singleton керуючи всіма модулями.
+      Автоматична завантаження та сортування модулів за залежностями та пріоритетом.
+      Ініціалізація та завершення роботи всіх модулів.
+    key_methods:
+      - getInstance(): Core
+      - initialize(): завантаження всіх модулів
+      - getModule(String/Class): отримати модуль
+      - shutdown(): коректне завершення
+
+  - name: BaseModule
+    file: src/main/java/com/alex/andreiev/bn/gridbot/core/BaseModule.java
+    type: Base Interface
+    responsibility: |
+      Базовий інтерфейс для всіх 103 модулів.
+      Визначення контракту: initialize(), shutdown(), isReady()
+      Керування конфігурацією, пріоритетом та залежностями модуля.
+    abstract_methods:
+      - initialize()
+      - shutdown()
+      - isReady()
+      - getLoadPriority()
+      - getDependencies()
+
+  - name: ModuleAdapter
+    file: src/main/java/com/alex/andreiev/bn/gridbot/core/ModuleAdapter.java
+    type: Adapter
+    responsibility: |
+      Адаптер для інтеграції готових модулів у архітектуру BaseModule.
+      Перетворення існуючих статичних модулів на спадкоємців BaseModule.
+
+  - name: ModuleFactory
+    file: src/main/java/com/alex/andreiev/bn/gridbot/core/ModuleFactory.java
+    type: Factory
+    responsibility: |
+      Фабрика створення адаптерів для всіх 103 модулів.
+      Реєстрація залежностей, пріоритету завантаження для кожного модуля.
+    key_methods:
+      - createAllModules(): List<BaseModule>
+
+  - name: Utils
+    file: src/main/java/com/alex/andreiev/bn/gridbot/core/Utils.java
+    type: Utilities
+    responsibility: |
+      Допоміжні функції для ядра.
+      Логування, виконання з повторними спробами, робота з UI потоком.
+    key_static_methods:
+      - log(String), logError(String), logWarning(String)
+      - executeWithRetry(Supplier, maxRetries, operationName)
+      - runOnUIThread(Runnable), runAsync(Supplier)
+      - parseDouble/parseInt з обробкою помилок
+
+# =================== КОНФІГУРАЦІЯ І БД ===================
+
+configuration_modules:
+  
+  - name: AppConfigurationServiceModule
+    file: modules.AppConfigurationServiceModule
+    description: Керування конфігурацією застосунку
+    config_keys:
+      - binance_api_key: API ключ Binance
+      - binance_secret_key: Секретний ключ
+      - bot_price_check_timeout: інтервал перевірки ціни (мс), мінімум 500, за замовчуванням 4500
+      - order_status_check_timeout: інтервал перевірки статусу ордерів, мінімум 500, за замовчуванням 4500
+      - grid_multiplier: коефіцієнт геометричної прогресії (1.0-1.6), за замовчуванням 1.035
+    key_methods:
+      - getBinanceAPIKey(), setBinanceAPIKey()
+      - getBinanceSecretKey(), setBinanceSecretKey()
+      - getBotPriceCheckTimeout(), setBotPriceCheckTimeout()
+      - getOrderStatusCheckTimeout(), setOrderStatusCheckTimeout()
+      - getGridMultiplier(), setGridMultiplier()
+    dependencies: [AppPropertyRepositoryModule]
+
+  - name: AppPropertyRepositoryModule
+    file: modules.AppPropertyRepositoryModule
+    extends: BaseRepositoryModule
+    description: Репозиторій для роботи з налаштуваннями в БД
+    entity: ApplicationProp
+    key_methods:
+      - findAllConfigurationItems(): List<ApplicationProp>
+      - saveProperty(ApplicationProp): ApplicationProp
+      - deleteAllProperties(): void
+
+  - name: BaseRepositoryModule
+    file: modules.BaseRepositoryModule
+    description: Базовий клас для всіх репозиторіїв
+    provides:
+      - executeWithRetry(): механізм повторних спроб з логуванням
+      - sessionFactory: доступ до Hibernate SessionFactory
+    fields:
+      - sessionFactory: SessionFactory (final)
+
+# =================== BINANCE І ТОРГОВІ МОДЕЛІ ===================
+
+binance_modules:
+  
+  - name: BnConfigurationModule
+    file: modules.BnConfigurationModule
+    description: Конфігурація Binance Spot Client
+    config:
+      - BASE_URL: "https://api3.binance.com"
+    key_methods:
+      - constructor(apiKey, secretKey): ініціалізує SpotClientImpl
+      - getSpotClient(): SpotClient
+    throws: RuntimeException якщо API ключи не встановлені
+
+  - name: BinanceProviderModule.BinanceProvider
+    file: modules.BinanceProviderModule
+    description: Провайдер для роботи з Binance API
+    dependencies: [SpotClient, ObjectMapper]
+    key_methods:
+      - getTickerPrice(symbol): double
+      - createOrder(symbol, side, type, price, qty): Order
+      - cancelOrder(symbol, orderId): Order
+      - getExchangeInfo(): ExchangeInfo
+      - getAccountInfo(): AccountInfo
+      - getOpenOrders(): List<Order>
+      - getOrder(symbol, orderId): Order
+      - getMyTrades(symbol): List<Trade>
+      - getMyTrades(symbol, orderId): List<Trade>
+      - getSynchronizedTimestamp(): long (синхронізація з сервером Binance)
+
+  - name: BnCacheServiceModule
+    file: modules.BnCacheServiceModule
+    extends: BaseModule
+    priority: 67
+    description: Кешування даних про торгові пари Binance
+    initialization: |
+      - Отримання ExchangeInfo з сервера Binance
+      - Кешування всіх символів в пам'яті (HashMap)
+      - Автоматичне оновлення кожні 4 години
+      - Фільтрація символів за OrderType.LIMIT_MAKER
+    key_methods:
+      - initWithProvider(BinanceProvider): ініціалізація з провайдером
+      - exchangeInfoCache(symbol): Symbol
+      - getAllLimitMakerPairs(): List<String>
+      - isServiceInitialized(): boolean
+    dependencies: [BinanceProvider]
+
+  - name: BinanceExceptionModule
+    file: modules.BinanceExceptionModule
+    description: Спеціалізовані винятки для Binance API
+    exceptions:
+      - ExchangeInfoNotFoundException: символ не знайдений на біржі
+      - IncorrectOrderSideException: неправильний тип ордера (BUY/SELL)
+      - NotEnoughBalanceException: недостатньо коштів на рахунку
+      - OrderAlreadyExistsException: ордер вже існує
+      - PriceTooBigException: ціна перевищує максимально допустиму
+      - PriceTooSmallException: ціна нижче мінімально допустимої
+      - QuantityTooBigException: кількість перевищує максимум
+      - QuantityTooSmallException: кількість нижче мінімуму
+
+  - name: FilterModule
+    file: modules.FilterModule
+    description: Усі типи фільтрів для торгових символів Binance
+    filter_classes:
+      - PriceFilter: minPrice, maxPrice, tickSize
+      - LotSizeFilter: minQty, maxQty, stepSize
+      - MinNotionalFilter: minNotional, applyToMarket, avgPriceMins
+      - NotionalFilter: minNotional, maxNotional з окремими прапорами для market
+      - IcebergPartsFilter: limit
+      - MarketLotSizeFilter: minQty, maxQty, stepSize
+      - MaxNumOrdersFilter: maxNumOrders
+      - MaxNumAlgoOrdersFilter: maxNumAlgoOrders
+      - PercentPriceBySideFilter: bid/ask множники
+      - TrailingDeltaFilter: дельти для trailing ордерів
+      - MaxPositionFilter: maxPosition
+      - MaxNumOrderListsFilter: maxNumOrderLists
+      - MaxNumOrderAmendsFilter: maxNumOrderAmends
+    common_method: getFilterFromMap(Map<String, String>): Filter
+
+  - name: SymbolModule
+    file: modules.SymbolModule
+    description: Модель торгової пари Binance
+    key_classes:
+      - Symbol: інформація про торгову пару
+      - Ticker: поточна ціна символу
+    symbol_fields:
+      - symbol: String (наприклад, "BTCUSDT")
+      - status: SymbolStatus (TRADING, BREAK)
+      - baseAsset, quoteAsset: String
+      - baseAssetPrecision, quotePrecision: int
+      - orderTypes: Set<OrderType> (LIMIT, MARKET, LIMIT_MAKER)
+      - filters: Map з фільтрами
+      - permissions: List<TradePermission>
+      - defaultSelfTradePreventionMode: TradePreventionMode
+      - allowedSelfTradePreventionModes: Set<TradePreventionMode>
+
+  - name: ExchangeInfoModule
+    file: modules.ExchangeInfoModule
+    description: Інформація про біржу Binance
+    key_classes:
+      - ExchangeInfo: timezone, serverTime, rateLimits, symbols
+      - RateLimit: rateLimitType (REQUEST_WEIGHT, ORDERS, RAW_REQUESTS), interval
+      - ExchangeFilter: базовий клас для біржевих фільтрів
+    enums:
+      - Interval: SECOND, MINUTE, HOUR, DAY
+      - RateLimitType: REQUEST_WEIGHT, ORDERS, RAW_REQUESTS
+
+  - name: TradeModule
+    file: modules.TradeModule
+    description: Моделі торгових даних та пов'язані класи
+    key_classes:
+      - Order: Binance ордер з id, symbol, side, status, price, quantity
+      - Trade: інформація про виконану угоду
+      - AccountInfo: баланс рахунку
+      - Balance: доступні та заблоковані кошти
+    enums:
+      - OrderType: LIMIT, MARKET, LIMIT_MAKER
+      - OrderSide: BUY, SELL
+      - OrderStatus: NEW, PARTIALLY_FILLED, FILLED, CANCELED, REJECTED
+      - TradePreventionMode: EXPIRE_TAKER, EXPIRE_MAKER, EXPIRE_BOTH
+
+# =================== КОНТРОЛЕРИ ===================
+
+controllers:
+  
+  - name: CreateBotController
+    file: controller.CreateBotController
+    fxml: createBot.fxml
+    purpose: Створення нових грід-ботів
+    ui_components:
+      - cbAssetPair (ComboBox): вибір торгової пари з пошуком
+      - txtFldStartPrice, txtFldEndPrice (TextField): діапазон цін
+      - txtFldInvestment (TextField): інвестована сума в USDT
+      - txtFldGridCount (TextField): кількість рівнів
+      - txtFldGeometricRatio (TextField): коефіцієнт прогресії (1.035 за замовчуванням)
+      - txtFldBaseAmount (TextField): базова сума (18.38 за замовчуванням)
+      - canvasGrid (Canvas): візуалізація сітки
+      - zoomSlider (Slider): масштабування графіка
+      - lbRangeAsset, lbInvestmentAsset, lbOrderPrice (Label): інформаційні мітки
+      - lbError (Label): відображення помилок
+    init_modules:
+      - ControllerInitializationModule.initializeCreateBotController()
+    used_modules:
+      - SearchComboBoxModule: пошук та вибір пар
+      - CanvasScrollModule: керування Canvas
+      - GridPreviewServiceModule: превью в реальному часі
+      - BotCreationModule: створення бота
+      - ComponentUtilsModule, TradingUtilsModule: розрахунки
+      - FieldValidationModule: валідація
+    key_methods:
+      - initialize(): ініціалізація компонентів
+      - cbAssetPairOnAction(): обробка вибору пари
+      - handleInputTradeChange(): оновлення превью при змінці параметрів
+      - onOkClick(): створення бота з валідацією
+      - onCloseClick(): закриття діалогу
+
+  - name: MainController
+    file: controller.MainController
+    fxml: main.fxml
+    purpose: Головне вікно застосунку
+    ui_tabs:
+      - Active Bots: таблиця активних ботів (tbvActiveBots)
+      - Disabled Bots: таблиця зупинених ботів (tbvDisabledBots)
+      - Active Orders: таблиця відкритих ордерів (tbvOrders)
+      - Trades: історія угод з пагінацією (tradePagination)
+      - Statistic: архівована статистика з інтерактивними рядками (tbvStatistic)
+    ui_components:
+      - MenuBar: меню File (Connect, Settings), Help
+      - Canvas canvasGrid: візуалізація сітки вибраного бота
+      - Label lbTotalProfit, lbGridProfit, lbFloatingProfit: показники прибутку
+      - ListView lvStatus: список подій та статусів (макс 1200 записів)
+      - Buttons: minimizeBtn, maximizeBtn, closeBtn для керування вікном
+    init_modules:
+      - MainControllerModule.initializeWithUI()
+    delegation:
+      - Вся логіка делегується в MainControllerModule
+    key_methods:
+      - initialize(): передача компонентів у модуль
+      - onConnectClick(): підключення до Binance
+      - onCreateBotClick(): відкриття діалогу створення
+      - onChangeBotClick(): змінення параметрів активного бота
+      - onActiveBotContextMenuRequested(): контекстне меню активного бота
+      - onActiveBotStop(): зупинення бота
+      - onStoppedBotDelete(): видалення зупиненого бота
+      - cleanupResources(): очистка при закритті
+
+  - name: SettingsController
+    file: controller.SettingsController
+    fxml: settings.fxml
+    purpose: Діалог налаштувань застосунку
+    ui_components:
+      - txtFldBnApiKey, txtFldBnSecretKey: API ключі
+      - txtFldBotPriceCheckTimeout: інтервал перевірки ціни (мс)
+      - txtFldOrderStatusCheckTimeout: інтервал перевірки статусу (мс)
+      - helpBotTimeout, helpOrderTimeout: кнопки довідки з діалогами
+    init_modules:
+      - ControllerInitializationModule.initializeSettingsController()
+    used_modules:
+      - AppConfigurationServiceModule: збереження конфігурації
+      - SettingsControllerModule: вся логіка
+    key_methods:
+      - initialize(): завантаження поточних налаштувань
+      - onOkClick(): збереження з валідацією
+      - onCloseClick(): закриття без збереження
+
+# =================== СЕРВІСИ БІЗНЕС-ЛОГІКИ ===================
+
+services:
+  
+  - name: GridBotService
+    file: service.GridBotService
+    purpose: Керування грід-ботами
+    key_responsibilities:
+      - createBot(): створення нових ботів з розрахунком сітки
+      - stopBot(): зупинення з скасуванням ордерів та збереженням підсумків
+      - changeBotInvestmentSum(): змінення суми інвестицій
+      - deleteBot(): видалення зупиненого бота
+    data_structures:
+      - activeBotsMap: Map<Long, GridBotDb> активні боти
+      - disabledBotsMap: Map<Long, GridBotDb> зупинені боти
+      - workersMap: Map<Long, GridBotWorker> воркери кожного бота
+    observables:
+      - orderObservable: PublishSubject<BotOrdersUpdatedEvent>
+    background_threads:
+      - startAllActiveBots(): запуск при ініціалізації
+      - startBotWorker(bot): запуск окремого воркера
+    dependencies: [BinanceProvider, OrderService, GridBotRepositoryModule, BnCacheServiceModule, AppConfigurationServiceModule]
+
+  - name: OrderService
+    file: service.OrderService
+    purpose: Керування ордерами
+    key_responsibilities:
+      - createOrder(): створення BUY ордера з валідацією балансу
+      - createLinkedOrder(): створення SELL ордера з прив'язкою до BUY
+      - cancelOrder(): скасування ордера
+      - setParentForSellOrder(): прив'язка SELL до BUY (4 пріоритети)
+    background_threads:
+      - doWork(): перевірка статусу ордерів (ScheduledExecutor)
+    observables:
+      - orderObservable: PublishSubject<OrderEvent>
+    data_structures:
+      - openedOrders: Map<Long, List<OrderDb>> відкриті ордери за ботами
+    dependencies: [BinanceProvider, OrderRepositoryModule, BnCacheServiceModule]
+
+  - name: TradeService
+    file: service.TradeService
+    purpose: Керування угодами та комісіями
+    key_responsibilities:
+      - subscribeOnOrderEvents(): підписка на події ордерів
+      - convertBnbTo(): конвертація BNB комісії в операційний актив
+      - getProfitWithNotClosedTrades(): розрахунок прибутку з відкритими угодами
+      - getSortedTrades(): отримання трейдів з пагінацією
+    observables:
+      - tradeObservable: PublishSubject<TradeEvent>
+    background_threads:
+      - handleOrderEvent(): обробка подій (RxJava Schedulers.io)
+    dependencies: [OrderService, TradeRepositoryModule, BinanceProvider, BnCacheServiceModule]
+
+# =================== ВОРКЕРИ ===================
+
+workers:
+  
+  - name: GridBotWorker
+    file: worker.GridBotWorker
+    purpose: Основна логіка виконання одного бота
+    background_execution: ScheduledExecutorService з інтервалом intervalInMs
+    key_algorithm:
+      1. Отримати поточну ціну (getTickerPrice)
+      2. Знайти поточний рівень сітки
+      3. Якщо є заповнені BUY без SELL - створити SELL
+      4. Перевірити чи є активний BUY на поточному рівні - якщо так, пропустити
+      5. Перевірити чи є активний SELL з gridBuyPrice == поточний рівень - якщо так, пропустити створення BUY
+      6. Якщо перевірки пройдені - створити BUY на поточному рівні
+    key_methods:
+      - start(): запуск фонового потоку
+      - stop(): зупинення та очистка
+      - doWork(): основна логіка (викликається periodically)
+      - handleBuySellOrders(): створення ордерів з перевіркою ручних SELL
+      - checkAndCreateSellOrdersForFilledBuys(): обробка заповнених BUY
+      - calculateNextGridPrice(): наступний рівень сітки
+      - calculateSellQuantityWithCommissions(): розрахунок з комісіями
+      - setInvestmentSum(): оновлення суми інвестицій
+    error_handling:
+      - MAX_RECONNECT_ATTEMPTS: 10
+      - RECONNECT_DELAY_MS: 3000 * спроба
+      - failedSellOrderCreations: Set відслідковування невдалих спроб
+    dependencies: [BinanceProvider, OrderService, GridBotRepositoryModule, BnCacheServiceModule]
+
+# =================== УТИЛІТИ ТА ДОПОМІЖНІ МОДУЛІ ===================
+
+utility_modules:
+
+  - name: MathUtilsModule
+    file: modules.MathUtilsModule
+    description: Математичні утиліти для фінансових розрахунків
+    key_methods:
+      - getDecimal(double): BigDecimal з точністю 10 та HALF_DOWN
+      - getDecimal(String): BigDecimal з рядка
+      - compare(BigDecimal, BigDecimal, epsilon): порівняння з похибкою
+      - sum(), min(), max() для колекцій BigDecimal
+      - isEqual(BigDecimal, BigDecimal, epsilon): перевірка рівності з epsilon
+      - sumOf(...values): сума кількох значень
+
+  - name: CommonUtilsModule
+    file: modules.CommonUtilsModule
+    description: Загальні утиліти застосунку
+    constants:
+      - dateFormatter: DateTimeFormatter ("dd.MM.yyyy HH:mm:ss")
+    key_methods:
+      - getOnlyDigitsTextFormatter(): TextFormatter для чисел
+      - getOnlyFloatsTextFormatter(): TextFormatter для дробів
+      - runWithRetry(Supplier, actionName): повтор до 3 разів
+      - runWithRetryV(Consumer, actionName): повтор void операції
+
+  - name: ComponentUtilsModule
+    file: modules.ComponentUtilsModule
+    description: Робота з UI компонентами та розрахунки
+    key_methods:
+      - getTextFieldDoubleValue(TextField): вилучення Double
+      - getTextFieldIntValue(TextField): вилучення Integer
+      - getConfirmationDialog(text): Alert діалог підтвердження
+      - calculateGeometricGridLevels(): розрахунок рівнів сітки
+      - drawBotGridWithLevels(): відрисовка Canvas з рівнями
+      - drawEmptyGridPreview(): рисунок для порожної сітки
+
+  - name: FieldValidationModule
+    file: modules.FieldValidationModule
+    description: Валідація параметрів та полів
+    key_methods:
+      - validateCreateBotFields(): перевірка всіх параметрів створення
+      - validateChangeBotFields(): перевірка параметрів змінення
+      - validateGeometricGridSettings(): комплексна валідація сітки
+      - validatePrice(), validateQuantity(), validateInvestmentSum()
+
+  - name: TradingUtilsModule
+    file: modules.TradingUtilsModule
+    description: Торгові утиліти та розрахунки
+    key_methods:
+      - calculateGeometricGridLevels(): розрахунок рівнів прогресії
+      - adjustOrderPrice(): застосування precision символу до ціни
+      - adjustOrderQuantity(): застосування precision символу до кількості
+      - checkGridOrder(): перевірка можливості створення ордерів
+
+  - name: CanvasScrollModule
+    file: modules.CanvasScrollModule
+    description: Керування Canvas з прокруткою
+    key_methods:
+      - setupCanvasWithScroll(): налаштування Canvas у ScrollPane
+      - recalculateCanvasHeight(): перерахунок висоти при змінці параметрів
+      - updateCanvasSize(): динамічне оновлення розміру
+
+  - name: ControllerInitializationModule
+    file: modules.ControllerInitializationModule
+    description: Ініціалізація контролерів JavaFX
+    key_methods:
+      - initializeCreateBotController(): налаштування CreateBot форми
+      - initializeSettingsController(): налаштування Settings форми
+      - setupCreateBotFieldHandlers(): слухачі змін полів
+      - setupZoomSlider(): обробники слайдера масштабу
+
+# =================== ДІАЛОГИ ТА UI МОДУЛІ ===================
+
+dialog_modules:
+
+  - name: BotCreationDialogModule
+    file: modules.BotCreationDialogModule
+    description: UI діалог створення бота
+    key_methods:
+      - showCreateBotDialog(): показ вікна з callback
+      - createTitleBar(), createMainContainer(), createStage()
+      - applyDarkTheme(), setupEventHandlers()
+
+  - name: BotCreationModule
+    file: modules.BotCreationModule
+    extends: BaseModule
+    priority: 130
+    description: Бізнес-логіка створення ботів (заміна onCreateBotClick)
+    key_static_methods:
+      - validateBotCreationData(): валідація всіх параметрів
+      - createBotWithValidation(): створення з валідацією
+      - showCreateBotDialog(connectionManager, callback): діалог
+
+  - name: BotManagementModule
+    file: modules.BotManagementModule
+    extends: BaseModule
+    priority: 135
+    description: Керування існуючими ботами
+    key_methods:
+      - stopActiveBot(bot): зупинення з підтвердженням
+      - changeActiveBot(bot, symbol): показ діалогу змінення
+      - deleteStoppedBot(bot): видалення з підтвердженням
+      - setConnectionManager(), setOnBotStoppedCallback(), setOnBotChangedCallback()
+
+  - name: ChangeBotModule
+    file: modules.ChangeBotModule
+    description: Діалог змінення параметрів бота
+    key_static_method:
+      - showChangeBotDialog(bot, symbol, gridBotService, callback)
+    ui_components:
+      - txtFldInvestment: нова сума інвестицій
+      - lbInvestmentAsset: позначення активів
+      - lbOrderPrice: розмір піякого ордера
+      - lbError: помилки валідації
+
+  - name: HelpTooltipModule
+    file: modules.HelpTooltipModule
+    description: Довідкові підказки для налаштувань
+    key_methods:
+      - showHelpDialog(): модальний діалог довідки
+      - setupBotTimeoutTooltip(helpLabel, parentStage): підказка для Bot Price Check
+      - setupOrderTimeoutTooltip(helpLabel, parentStage): підказка для Order Status Check
+
+  - name: SettingsDialogModule
+    file: modules.SettingsDialogModule
+    description: Діалог налаштувань застосунку
+    key_methods:
+      - showSettingsDialog(appConfigurationService): показ вікна налаштувань
+
+# =================== МОДУЛІ ДАНИХ ===================
+
+data_modules:
+
+  - name: ModelDbModule
+    file: modules.ModelDbModule
+    description: Усі Entity класи для Hibernate
+    entities:
+      - ApplicationProp: конфігураційні властивості
+      - GridBotDb: інформація про бота (id, asset, operationAsset, startPrice, endPrice, investmentSum, gridsCount, creationDate, disablingDate, isDisabled, serializedGridLevels, currentGeneration)
+      - OrderDb: інформація про ордер (id, symbol, price, origQty, executedQty, status, type, side, time, updateTime, gridPrice, gridBuyPrice, orderGeneration, linkedBuyOrderId, sellOrder, gridBot)
+      - TradeDb: інформація про угоду (id, botId, symbol, orderId, price, qty, quoteQty, commission, commissionAsset, convertedCommission, convertedCommissionAsset, time, isBuyer, isMaker, isBestMatch, sellOrderId)
+      - TotalsDb: підсумки зупиненого бота (id, bot, totalProfit, gridProfit, floatingProfit)
+      - StatisticDb: архівована статистика (id, botId, tradePairs, priceRange, investmentSum, gridCount, createDate, resetDate, totalProfit, gridProfit)
+      - GridProfitPair: прибуток за цінових рівнях (gridPrice, total)
+
+  - name: ViewModule
+    file: modules.ViewModule
+    description: View моделі для відображення в UI (ОНОВЛЕНО - додано StatisticVw)
+    classes:
+      - GridBotVw: JavaFX Properties для ботів
+      - OrderVw: для відображення ордерів
+      - TradeVw: для відображення угод
+      - TotalsVw: для підсумків
+      - StatisticVw: для статистики з полями (id, botId, tradePairs, priceRange, investmentSum, gridCount, createDate, resetDate, totalProfit, gridProfit)
+
+  - name: GridLevelModule
+    file: modules.GridLevelModule
+    description: Модель одного рівня торгової сітки
+    fields:
+      - price: BigDecimal ціна рівня (final, immutable)
+      - orderAmount: BigDecimal сума ордера (final, immutable)
+    constructors:
+      - @JsonCreator GridLevelModule(BigDecimal price, BigDecimal orderAmount)
+    methods:
+      - getPrice(), getOrderAmount(): гетери
+      - equals(), hashCode(), toString()
+    serialization: JSON через Jackson (@JsonProperty)
+
+  - name: EventsModule
+    file: modules.EventsModule
+    description: Усі події застосунку
+    events:
+      - BotOrdersUpdatedEvent: оновлення ордерів бота
+      - OrderEvent: події ордерів (ADDED, UPDATED, DELETED)
+      - TradeEvent: події угод
+
+  - name: GridPreviewServiceModule
+    file: modules.GridPreviewServiceModule
+    description: Сервіс превью торгової сітки в реальному часі
+    features:
+      - Система слухачів для оновлення превью
+      - GridPreviewData з рівнями, точністю, зумом
+      - Thread-safe оновлення через CopyOnWriteArrayList
+    key_methods:
+      - addListener(Consumer<GridPreviewData>): додати слухача
+      - removeListener(Consumer<GridPreviewData>): видалити слухача
+      - updatePreview(List<GridLevelModule>, precision, zoomFactor): оновлення превью
+    inner_class: GridPreviewData(levels, precision, zoomFactor)
+
+# =================== РЕПОЗИТОРІЇ ===================
+
+repository_modules:
+
+  - name: GridBotRepositoryModule
+    file: modules.GridBotRepositoryModule
+    extends: BaseRepositoryModule
+    description: CRUD для GridBotDb
+    key_methods:
+      - findAllBots(): List<GridBotDb>
+      - findActiveBots(): List<GridBotDb>
+      - findDisabledBots(): List<GridBotDb>
+      - save(GridBotDb): GridBotDb
+      - refreshGridBot(GridBotDb): GridBotDb
+      - delete(GridBotDb): void
+      - deleteAllBots(): void
+      - deleteBot(botId): void з каскадною очисткою trades/orders/totals
+      - disableBot(GridBotDb): GridBotDb
+      - getTotalProfit(botId, currentPrice): Double (складний SQL запит)
+      - getGridProfit(botId): Double (прибуток тільки заповнених пар)
+      - getGridProfitGroupedByGridPrice(botId): List<GridProfitPair>
+      - getFloating(botId, currentPrice): Double (розрахунок відкритих позицій)
+      - getSessionFactory(): SessionFactory
+
+  - name: OrderRepositoryModule
+    file: modules.OrderRepositoryModule
+    extends: BaseRepositoryModule
+    description: CRUD для OrderDb
+    key_methods:
+      - findAll(): List<OrderDb>
+      - findActiveOrders(): List<OrderDb> (статус NEW або PARTIALLY_FILLED)
+      - findFilledOrders(): List<OrderDb>
+      - findById(orderId): OrderDb
+      - save(OrderDb): OrderDb
+      - deleteOrder(OrderDb): void
+      - deleteAllOrders(): void
+      - findUnParentedBuyOrderByBotIdAndPrice(botId, gridPrice): OrderDb
+      - findUnParentedFilledBuyOrdersByBotId(botId): List<OrderDb>
+      - updateSellOrderForBuyOrder(botId, gridPrice, parentId): int (кількість оновлених)
+      - getActiveSellsQty(botId): Double (сума активних SELL ордерів)
+      - getNonPairedBuyOrder(botId, gridPrice): Optional<OrderDb>
+      - cancelOrder(OrderDb): OrderDb (встановлює статус CANCELED)
+      - getOrderBySellOrder(sellOrder): Optional<OrderDb>
+
+  - name: TradeRepositoryModule
+    file: modules.TradeRepositoryModule
+    extends: BaseRepositoryModule
+    description: CRUD для TradeDb (угоди)
+    key_methods:
+      - findAll(): List<TradeDb>
+      - findByOrderId(orderId): List<TradeDb>
+      - findByBotId(botId): List<TradeDb> (NEW метод!)
+      - save(TradeDb): TradeDb
+      - saveAll(List<TradeDb>): void
+      - delete(TradeDb): void
+      - deleteAll(): void
+      - getProfitWithNotClosedTrades(botId): Double
+      - getTradesSortedByIsBuyerAndTime(botId, page, pageSize): List<TradeDb>
+      - getTradePairsCount(botId): long
+      - updateSellOrderId(buyOrder, sellOrder): int
+      - getSessionFactory(): SessionFactory
+
+  - name: TotalsRepositoryModule
+    file: modules.TotalsRepositoryModule
+    extends: BaseRepositoryModule
+    description: CRUD для TotalsDb (підсумки зупиненого бота)
+    key_methods:
+      - findAll(): List<TotalsDb>
+      - findByBotId(botId): TotalsDb (або null)
+      - save(TotalsDb): TotalsDb
+      - delete(TotalsDb): void
+      - deleteAll(): void
+
+  - name: StatisticRepositoryModule
+    file: modules.StatisticRepositoryModule
+    extends: BaseRepositoryModule
+    description: CRUD для StatisticDb (архівована статистика) (ОНОВЛЕНО)
+    key_methods:
+      - findAll(): List<StatisticDb> (сортування за resetDate DESC)
+      - findByBotId(botId): List<StatisticDb>
+      - save(StatisticDb): StatisticDb
+      - delete(StatisticDb): void
+      - deleteAll(): void
+    note: Включено в базовий flow MainControllerModule для архівування статистики
+
+# =================== ГОЛОВНІ МОДУЛІ ЗАСТОСУНКУ ===================
+
+main_application_modules:
+
+  - name: ApplicationControllerModule
+    file: modules.ApplicationControllerModule
+    extends: BaseModule
+    priority: 150
+    description: Головний контролер керування застосунком
+    responsibilities:
+      - Керування станом застосунку
+      - Підключення/відключення від Binance
+      - Створення та зупинення ботів
+      - Керування статус-повідомленнями
+    key_methods:
+      - connectToBinance(): CompletableFuture<Boolean>
+      - disconnectFromBinance(): void
+      - createGridBot(): void
+      - stopGridBot(): void
+    state_management:
+      - applicationState: Map<String, Object>
+      - statusMessages: ObservableList<String>
+
+  - name: ConnectionManagerModule
+    file: modules.ConnectionManagerModule
+    extends: BaseModule
+    priority: 120
+    description: Керування підключенням до Binance API
+    key_responsibilities:
+      - Асинхронне підключення до біржі
+      - Ініціалізація GridBotService, OrderService, TradeService
+      - Керування життєвим циклом підключення
+      - Керування станом підключення з BooleanProperty
+    key_methods:
+      - handleConnection(): запуск підключення з callback в UI
+      - connectToBinance(): CompletableFuture<Boolean> асинхронне підключення
+      - disconnectFromBinance(): розрив з'єднання та очистка
+      - setProgressCallback(), setConnectionResultCallback()
+      - getGridBotService(), getOrderService(), getTradeService()
+      - getBnCacheServiceModule(), getAppConfigurationService()
+      - isConnected(): boolean
+    internal_services:
+      - binanceProvider: BinanceProviderModule.BinanceProvider
+      - BnCacheServiceModule: кеш торгових пар
+      - orderService: OrderService
+      - gridBotService: GridBotService
+      - tradeService: TradeService
+      - reportService: ReportServiceModule
+    dependencies: [AppConfigurationService, HibernateConfiguration, Notification]
+
+  - name: JavaFXManagerModule
+    file: modules.JavaFXManagerModule
+    extends: BaseModule
+    priority: 160
+    description: Керування JavaFX застосунком та UI
+    responsibilities:
+      - Ініціалізація JavaFX Application
+      - Завантаження FXML головного вікна
+      - Прив'язка до MainController
+      - Керування сценою та вікном
+      - Перетягування вікна
+    key_methods:
+      - initialize(): запуск JavaFX застосунку
+      - runOnUIThread(Runnable): виконання в UI потоці
+      - getMainController(): MainController
+      - getPrimaryStage(): Stage
+      - closeApplication(): void
+      - getInstance(): JavaFXManagerModule (static)
+    inner_class:
+      - JavaFXApplication extends Application
+        - start(Stage): ініціалізація головного вікна
+        - stop(): завершення роботи
+    dependencies: [ApplicationControllerModule]
+
+# =================== ГРАФІКА ТА ВІЗУАЛІЗАЦІЯ ===================
+
+graphics_modules:
+
+  - name: GridChartModule
+    file: modules.GridChartModule
+    description: Відрисовка графіків торгової сітки на Canvas
+    color_scheme:
+      - BACKGROUND_COLOR: rgb(18, 18, 18)
+      - GRID_LINE_COLOR: rgb(28, 179, 148, 0.4)
+      - PRICE_LINE_COLOR: rgb(28, 179, 148, 0.8)
+      - LEVEL_POINT_COLOR: rgb(28, 179, 148)
+      - FUNDS_BAR_COLOR: rgb(28, 179, 148, 0.6)
+      - FILLED_GRID_LINE_COLOR: rgb(28, 179, 148, 1.0) зелений
+      - UNFILLED_GRID_LINE_COLOR: FIREBRICK червоний
+    sizing:
+      - MARGIN_LEFT: 150, MARGIN_RIGHT: 150
+      - MARGIN_TOP: 40, MARGIN_BOTTOM: 40
+      - FUNDS_BAR_WIDTH: 60
+    key_methods:
+      - cleanCanvas(Canvas): очистка та фонова сітка
+      - drawGridLevels(Canvas, levels, precision, zoomFactor): основна відрисовка
+      - drawGridWithProfitInfo(Canvas, levels, precision, buyOrderPrices, gridTotals): з інформацією про прибуток
+      - drawEmptyGridPreview(Canvas): рисунок для порожної сітки
+      - getTextWidth(GraphicsContext, String): Double (для позиціонування)
+    rendering_logic:
+      - Відображення цінових рівнів BUY
+      - Кольорова індикація заповнених/активних рівнів
+      - Полоски коштів для кожного рівня
+      - Масштабування при zoomFactor > 1.0
+
+  - name: GridButtonsModule
+      file: modules.GridButtonsModule
+      extends: BaseModule
+      priority: 78
+      description: Отрисовка интерактивных кнопок рядом с линиями гридов
+      key_methods:
+        - drawGridButtons(Canvas, levels, precision, buyOrderPrices, minPrice, maxPrice, priceRange, marginLeft, marginTop, workingWidth, workingHeight): void (static)
+      styling:
+        - BUTTON_SIZE: 12px квадратные кнопки
+        - BUTTON_MARGIN_LEFT: 10px отступ от линий гридов
+        - BUTTON_FILL_COLOR: rgb(28, 179, 148, 0.3) полупрозрачная заливка
+        - BUTTON_BORDER_COLOR: rgb(28, 179, 148) зеленая обводка
+      rendering_logic:
+        - Отрисовка квадратиков справа от текста сумм ($)
+        - Позиционирование на каждом уровне грида
+        - Интеграция с GridChartModule.drawGridWithProfitInfo()
+      dependencies: [GridChartModule, GridLevelModule]
+
+  - name: BindingUtilsModule
+    file: modules.BindingUtilsModule
+    description: StringBinding для двонаправленої прив'язки даних
+    key_methods:
+      - getRangePriceCellStringBinding(ObservableValue<GridBotVw>): StringBinding
+      - getRangePriceStringBinding(ObservableValue<GridBotVw>): StringBinding
+      - getTradePairStringBinding(ObservableValue<GridBotVw>): StringBinding
+      - getCreationDateStringBinding(ObservableValue<GridBotVw>): StringBinding
+      - getDisablingDateStringBinding(ObservableValue<GridBotVw>): StringBinding
+
+  - name: WindowControlsModule
+    file: modules.WindowControlsModule
+    extends: BaseModule
+    priority: 85
+    description: Керування кнопками вікна (min/max/close)
+    key_methods:
+      - setupWindowControlStyles(minimizeBtn, maximizeBtn, closeBtn): void (static)
+      - handleMinimize(Button): void (static)
+      - handleMaximize(Button): void (static)
+      - handleClose(Button): void (static)
+    features:
+      - Прозорі кнопки з ефектами при наведенні миші
+      - Колір-ефект для закриття (червоний відтінок)
+      - Згортання вікна (iconified)
+      - Розгортання/відновлення (maximized)
+      - Закриття вікна (stage.close())
+
+  - name: StylesModule
+    file: modules.StylesModule
+    extends: BaseModule
+    priority: 83
+    description: Глобальні CSS стилі застосунку (темна тема)
+    key_methods:
+      - applyGlobalStyles(Scene): void (static)
+    styling_sections:
+      - Global: відключення focus індикаторів, прозорі фони
+      - TableView: стилі таблиць (заголовки, комірки, виділення)
+      - TabPane: стилі вкладок з заокругленими кутами
+      - ListView: стилі списків (логів)
+    colors_used:
+      - #121212: темний фон
+      - #1BB394: зелений акцент (виділення, активні елементи)
+      - #AAAAAA: сірі межі
+      - white: білий текст
+
+  - name: MenuActionsModule
+    file: modules.MenuActionsModule
+    extends: BaseModule
+    priority: 90
+    description: Контекстні меню застосунку
+    menus:
+      - File: Connect, Disconnect, Create a bot, Settings, Exit
+      - Help: About
+    key_methods:
+      - showFileMenu(MouseEvent, onConnect, onDisconnect, onCreateBot, onSettings, onExit): void
+      - showHelpMenu(MouseEvent): void
+    styling:
+      - Темна тема (#121212)
+      - Позиціонування меню
+
+  - name: TableConfigurationModule
+    file: modules.TableConfigurationModule
+    extends: BaseModule
+    priority: 91
+    description: Конфігурація всіх таблиць у застосунку (ОНОВЛЕНО)
+    key_methods:
+      - configureBotTables(...): void (static) - таблиці активних та відключених ботів
+      - configureOrdersTable(...): void (static) - таблиця ордерів (прозорий фон, білі межі)
+      - applyBotTableStyles(TableView): void (private static)
+      - configureBotTableColumns(...): void (private static)
+      - updateBotTableColors(...): void (static) - для динамічної зміни кольорів
+    styling:
+      - Темна тема (#121212 для активних, transparent для ордерів)
+      - Білі межі та текст
+      - Зелене виділення (#1BB394) при виборі
+      - Прозорий фон для таблиць ордерів
+    constants:
+      - BOT_TABLE_STYLE: повний CSS для таблиць ботів
+      - HEADER_BACKGROUND_COLOR, BORDER_COLOR, TEXT_COLOR, SELECTION_COLOR
+    note: Active Orders та Statistic таблиці мають однакові стилі (прозорий фон, білі межі 1px)
+
+  - name: StatisticWindowModule
+    file: modules.StatisticWindowModule
+    extends: BaseModule
+    priority: 93
+    description: Централізоване управління вікном статистики (НОВИЙ МОДУЛЬ)
+    key_methods:
+      - configureStatisticTable(tbvStatistic, statisticList, containerVBox): void (static)
+      - applyMainTableStyles(tableView): void (private static) - білі межі, прозорий фон, скруглені кути 5px
+      - applyCellStyles(tableView): void (private static) - CSS для ячійок та рядків
+      - configureInteractiveCells(tableView): void (private static) - налаштування для ExpandableStatisticRow
+    styling:
+      - Прозорий фон (#121212 заміняється на transparent)
+      - Білі межі 1px (як Active Orders)
+      - Скруглені кути 5px (border-radius)
+      - CSS через data:text/css
+    features:
+      - Таблиця займає весь доступний простір (fit-to-width, fit-to-height)
+      - Відсутній горизонтальний скролбар
+      - Ячійки вирівнюються на весь розмір окна
+      - Немає лишнього padding, все щільно облягає обводку
+    dependencies: [InteractiveStatisticTableModule]
+
+# =================== ЗВІТИ ТА АРХІВУВАННЯ ===================
+
+reporting_modules:
+
+  - name: StatisticModule
+    file: modules.StatisticModule
+    extends: BaseModule
+    priority: 105
+    description: Керування статистикою ботів та архіванням (ОНОВЛЕНО)
+    key_methods:
+      - resetBotStatistics(GridBotDb): void (сброс з збереженням архіву в StatisticDb)
+      - clearCompletedTrades(botId): void (видалення завершених трейдів)
+      - clearCompletedOrders(botId): void (видалення завершених ордерів)
+      - getAllStatistics(): List<StatisticVw> (отримання всієї архівованої статистики)
+      - getStatisticsByBotId(botId): List<StatisticVw> (отримання архіву конкретного бота)
+      - convertToView(StatisticDb): StatisticVw (private) (маппінг до View)
+    new_fields_v176:
+      - GridBotService: додаване у конструктор (може бути null при ініціалізації)
+    dependencies:
+      - StatisticRepositoryModule: збереження архівованої статистики
+      - TradeRepositoryModule: робота з трейдами
+      - OrderRepositoryModule: робота з ордерами
+      - GridBotService: отримання поточних профітів (передається при вживанні)
+
+  - name: ReportServiceModule
+    file: modules.ReportServiceModule
+    description: Сервіс генерації звітів та очистки
+    key_methods:
+      - clearUILogs(): автоматична очистка логів (ограничення 1200)
+      - shutdown(): завершення роботи
+    scheduler:
+      - Фонова задача кожну годину
+      - Видалення старих записів для оптимізації
+
+# =================== ПОШУК ТА АВТОЗАПОВНЕННЯ ===================
+
+search_modules:
+
+  - name: SearchComboBoxModule
+    file: modules.SearchComboBoxModule
+    description: Керування пошуком в ComboBox для торгових пар
+    constants:
+      - DELAY_BETWEEN_KEYS: 450ms
+    features:
+      - Автокомплет при введенні тексту
+      - Асинхронний пошук з затримкою
+      - Автоматичне відкриття випадаючого списку
+      - Фільтрація за введеним текстом
+    key_methods:
+      - setupSearchableSymbolComboBox(ComboBox, BnCacheServiceModule): void
+      - loadSymbols(ComboBox, BnCacheServiceModule): void
+      - handleSymbolSelection(ComboBox, BnCacheServiceModule): Symbol
+      - handleKeySearch(ComboBox, KeyEvent, BnCacheServiceModule): void
+      - processSequence(ComboBox): void (автовибір за послідовністю)
+      - shutdown(): void (завершення ExecutorService)
+    performance:
+      - Кешування результатів пошуку
+      - ScheduledExecutorService для асинхронних операцій
+
+# =================== ОБРОБКА ВИНЯТКІВ ===================
+
+exception_modules:
+
+  - name: ExceptionHandlerModule
+    file: modules.ExceptionHandlerModule
+    description: Централізована обробка винятків
+    key_methods:
+      - handleExceptionWithReThrown(Exception, message): void
+      - handleException(Exception, message): void
+
+  - name: DBExceptionModule
+    file: modules.DBExceptionModule
+    description: Винятки для роботи з БД
+    type: RuntimeException
+    usage: Обгортання помилок БД з контекстним повідомленням
+
+  - name: ParseExceptionModule
+    file: modules.ParseExceptionModule
+    description: Виняток для помилок парсингу
+    extends: RuntimeException
+    constructor: ParseExceptionModule(String message)
+
+  - name: NoSymbolFoundExceptionModule
+    file: modules.NoSymbolFoundExceptionModule
+    description: Торговий символ не знайдений
+    extends: RuntimeException
+    constructor: NoSymbolFoundExceptionModule(String symbol)
+    thrown_when: Пошук в кеші не дав результату
+
+  - name: SymbolFilterNotFoundExceptionModule
+    file: modules.SymbolFilterNotFoundExceptionModule
+    description: Фільтр символу не знайдений
+    extends: RuntimeException
+    thrown_when: Потрібний фільтр відсутній у символі
+
+# =================== СПОВІЩЕННЯ ТА ЛОГУВАННЯ ===================
+
+notification_modules:
+
+  - name: NotificationModule
+    file: modules.NotificationModule
+    description: Система сповіщень та діалогів
+    notification_types:
+      - handleInfo(String): інформаційні повідомлення
+      - handleWarning(String, showDialog): попередження
+      - handleError(String, showDialog): помилки з опціональним модальним діалогом
+      - notifyOrderCreated(String): створення ордера
+      - notifyOrderStatusChanged(String, oldStatus, newStatus): змінення статусу
+    implementation:
+      - Стилізовані модальні діалоги (темна тема)
+      - Інтеграція з RxJava Observable PublishSubject
+      - Thread-safe через Platform.runLater()
+    inner_class:
+      - LogEventModule(type, message)
+        - enum LogType: INFO, WARN, ERROR
+
+  - name: LogEventModule
+    file: modules.LogEventModule
+    description: Типізовані події логування
+    fields:
+      - type: LogType (INFO, WARN, ERROR)
+      - message: String
+    annotations:
+      - @AllArgsConstructor, @Getter (lombok)
+
+  - name: NotificationSubscriptionModule
+    file: modules.NotificationSubscriptionModule
+    description: Керування підпискою на сповіщення в ListView
+    features:
+      - Автоматичне оновлення UI список статусів
+      - Копіювання рядків логу за кліком на символ ⧉
+      - Візуальні ефекти копіювання (анімація, підсвічування, повідомлення)
+      - Обмеження розміру списку (макс 1200 елементів)
+      - Форматування з часом та типом події
+    key_methods:
+      - setupNotificationSubscription(ListView<String>): void
+      - cancelNotificationSubscription(): void
+      - isSubscriptionActive(): boolean
+    static_fields:
+      - notificationSubscription: Disposable
+      - statusListView: ListView<String>
+      - copyEffectActive: boolean (прапор для запобігання множинним ефектам)
+
+# =================== БАЗА ДАНИХ ===================
+
+database_modules:
+
+  - name: HibernateConfigurationModule
+    file: modules.HibernateConfigurationModule
+    annotations:
+      - @Getter, @Log4j2 (lombok, log4j2)
+    description: Конфігурація Hibernate ORM для SQLite
+    key_features:
+      - Автоматичне створення директорії БД
+      - HikariCP пул з'єднань (min: 1, max: 1)
+      - SQLite з WAL режимом та foreign keys
+      - Реєстрація всіх Entity класів
+      - Оптимізація batch processing та isolation
+    constructor: HibernateConfigurationModule(String dbPath)
+    config_parameters:
+      - hibernate.dialect: SQLiteDialect
+      - hibernate.connection.url: jdbc:sqlite:{dbPath}
+      - hibernate.connection.pool_size: 1
+      - hibernate.hikari.maximumPoolSize: 1
+      - hibernate.hikari.minimumIdle: 1
+      - hibernate.hikari.idleTimeout: 30000
+      - hibernate.hikari.connectionInitSql: PRAGMA journal_mode=WAL; PRAGMA synchronous = normal; PRAGMA foreign_keys = ON;
+      - foreign_keys: true
+      - journal_mode: WAL
+      - batch_size: 1
+    key_methods:
+      - getSessionFactory(): SessionFactory
+      - buildSessionFactory(): SessionFactory (private)
+      - getHibernateProperties(): Properties (private)
+      - createDatabaseDirectory(String): void (private)
+    fields:
+      - sessionFactory: SessionFactory (final)
+      - dbPath: String (final)
+
+# =================== МАППІНГ ДАНИХ ===================
+
+mapping_modules:
+
+  - name: ModelMapperModule
+    file: modules.ModelMapperModule
+    annotations:
+      - @Mapper (MapStruct)
+    description: Маппінг між шарами даних з MapStruct
+    mappings:
+      - convertBnOrderToDBOrder(Order): OrderDb
+      - convertGridBotViewToGridBotDb(GridBotVw): GridBotDb
+      - convertGridBotDbToGridBotView(GridBotDb): GridBotVw
+      - convertOrderViewToOrderDb(OrderVw): OrderDb
+      - convertOrderDbToOrderView(OrderDb): OrderVw
+      - convertTradeToTradeDb(Trade): TradeDb
+      - convertTradeDbToTradeView(TradeDb): TradeVw
+      - convertTotalsDbToTotalsView(TotalsDb): TotalsVw
+      - convertTotalsViewToTotalsDb(TotalsVw): TotalsDb
+      - map(List<OrderDb>): ObservableList<OrderVw>
+    features:
+      - Автоматичне маппування колекцій в ObservableList
+      - Конвертація часових міток (Instant <-> ZonedDateTime)
+      - Ігнорування службових полів (@Mapping(target = "...", ignore = true))
+      - Маппування зв'язків між сутностями
+
+# =================== КОНТРОЛЕР І СЕРВІСИ UI ===================
+
+controller_modules:
+
+  - name: MainControllerModule
+    file: modules.MainControllerModule
+    extends: BaseModule
+    priority: 155
+    description: Бізнес-логіка головного контролера (ОНОВЛЕНО В 1.76)
+    annotations:
+      - @Log4j2
+    ui_fields: |
+      - menuBar, menuItemConnect, menuItemDisconnect, menuItemCreateBot
+      - tabPaneBots, tabActiveBots, tabActiveOrders, tabTrades, tabStatistic
+      - tbvActiveBots, tbvDisabledBots, tbvOrders, tbvStatistic (таблиці)
+      - canvasGrid (Canvas для графіки)
+      - lvStatus (ListView для логів)
+      - lbBotId, lbTradePair, lbPriceRange, lbInvestmentSum, lbGridCount
+      - lbCreationDate, lbDisablingDate
+      - lbTotalProfit, lbGridProfit, lbFloatingProfit
+      - minimizeBtn, maximizeBtn, closeBtn
+      - tradePagination (для пагінації угод)
+      - progressIndicator (індикатор завантаження)
+    observable_properties:
+      - isConnected: BooleanProperty
+      - selectedBot: ObjectProperty<GridBotVw>
+      - tradeChangeEvent: SimpleBooleanProperty (для оновлення UI)
+    data_structures:
+      - activeBotList: ObservableList<GridBotVw>
+      - disabledBotList: ObservableList<GridBotVw>
+      - currentOrders: ObservableList<OrderVw>
+      - statisticList: ObservableList<StatisticVw> (для інтерактивної таблиці) (NEW!)
+      - currentGridTotals: List<GridProfitPair>
+    key_methods:
+      - initializeWithUI(...): void (передача всіх UI компонентів)
+      - initialize(): void (ініціалізація логіки)
+      - onConnectClick(): void
+      - onDisconnectClick(): void
+      - onCreateBotClick(): void
+      - onChangeActiveBot(): void
+      - onActiveBotContextMenuRequested(ContextMenuEvent): void
+      - onActiveBotStop(): void
+      - onDisabledBotContextMenuRequested(ContextMenuEvent): void
+      - onStoppedBotDelete(): void
+      - onResetBotStatistics(): void (NEW! діалог підтвердження перед сбросом)
+      - onExitClick(): void
+      - onSettingsClick(): void
+      - handleMinimize(), handleMaximize(), handleClose(): void
+      - showFileMenu(MouseEvent), showHelpMenu(MouseEvent): void
+      - cleanupResources(): void
+      - subscribeOnOrderEvents(): Disposable (RxJava)
+      - subscribeOnTradeEvents(): Disposable (RxJava)
+      - getTradePaginationFactory(pageIndex): Node
+      - bindBotDetailsFields(): void
+      - botSelectionChangedHandler(...): void
+      - displayBotInfo(GridBotVw): void
+      - bindTotals(): void
+      - cleanBotInfo(): void
+      - initializeStatisticModule(): void (NEW! створення StatisticModule з репозиторіями)
+      - initializeStatisticTable(): void (NEW! налаштування tbvStatistic через StatisticWindowModule)
+      - refreshStatisticData(): void (NEW! завантаження даних в statisticList з логуванням)
+      - resetBotStatisticsInBackground(GridBotVw): void (NEW! фоновий сброс у відокремленому потоці)
+      - onResetBotStatistics(): void (NEW! обробка меню Reset Statistics з діалогом підтвердження)
+    background_threads:
+      - resetBotStatisticsInBackground(): new Thread(...).start() для неблокуючого сброса
+    dependencies:
+      - ConnectionManagerModule: керування підключенням
+      - BotManagementModule: керування ботами
+      - StatisticModule: керування статистикою (NEW!)
+      - StatisticWindowModule: управління UI статистики (NEW!)
+      - ModelMapperModule: маппінг даних
+    new_fields_v176:
+      - statisticList: ObservableList<StatisticVw> (ініціалізується в initializeStatisticTable)
+      - statisticModule: StatisticModule (ініціалізується в initializeStatisticModule)
+    flow_v176: |
+      1. initialize() -> setupBotManagementCallbacks()
+      2. setupBotManagementCallbacks() -> initializeStatisticModule()
+      3. initializeStatisticModule() -> створення StatisticModule з репозиторіями
+      4. initializeStatisticModule() -> initializeStatisticTable()
+      5. initializeStatisticTable() -> StatisticWindowModule.configureStatisticTable()
+      6. Користувач жме "Reset Statistics" -> onResetBotStatistics()
+      7. Показ діалогу підтвердження -> resetBotStatisticsInBackground()
+      8. Background thread -> StatisticModule.resetBotStatistics()
+      9. Platform.runLater() -> refreshStatisticData()
+      10. Новий рядок з'являється в InteractiveStatisticTable
+      11. Користувач може розгорнути рядок для перегляду деталей
+
+  - name: SettingsControllerModule
+    file: modules.SettingsControllerModule
+    description: Модуль логіки діалогу налаштувань
+    ui_fields:
+      - txtFldBnApiKey, txtFldBnSecretKey: TextField для API ключів
+      - txtFldBotPriceCheckTimeout, txtFldOrderStatusCheckTimeout: TextField для таймаутів
+      - helpBotTimeout, helpOrderTimeout: Label для довідкових кнопок
+    key_methods:
+      - initializeWithUI(...): void
+      - setFormatters(): void (форматування полів вводу)
+      - loadConfiguration(): void (завантаження конфігурації)
+      - setupHelpTooltipsWhenReady(): void
+      - onOkClick(): void (збереження з валідацією)
+      - onCloseClick(): void (закриття без збереження)
+      - closeWindow(): void (private)
+    dependencies:
+      - AppConfigurationServiceModule: збереження конфігурації
+      - HelpTooltipModule: довідкові підказки
+      - CommonUtilsModule: форматери тексту
+
+  - name: BotCreationDialogModule
+    file: modules.BotCreationDialogModule
+    description: UI діалог створення бота
+    key_methods:
+      - showCreateBotDialog(ConnectionManagerModule, callback): void (static)
+      - createTitleBar(): HBox
+      - createMainContainer(): VBox
+      - createStage(): Stage
+      - applyDarkTheme(): void
+      - setupEventHandlers(): void
+
+  - name: TradePaginationModule
+    file: modules.TradePaginationModule
+    extends: BaseModule
+    priority: 92
+    description: Створення UI компонента пагінації для історії трейдів
+    key_methods:
+      - createTradePaginationFactory(pageIndex, List<TradeVw>): Node (static)
+    creates:
+      - TableView<TradeVw> з колонками: TIME, SIDE, PRICE, QUANTITY
+      - Стилізація як в Active Orders (прозорий фон, білі межі)
+      - RowFactory для обробки кліку та виділення
+    styling:
+      - CSS через data:text/css (аналогічно Active Orders)
+      - Прозорий фон, білі межі, зелене виділення
+
+# =================== НОВИЙ МОДУЛЬ В ВЕРСІЇ 1.76 ===================
+
+new_modules_v176:
+
+  - name: InteractiveStatisticTableModule
+    file: src/main/java/modules/InteractiveStatisticTableModule.java
+    extends: BaseModule (опціонально, зараз static методи)
+    priority: 93
+    description: Інтерактивна таблиця з розгортанням рядків для архівованої статистики (НОВИЙ МОДУЛЬ)
+    
+    key_features:
+      - Тонкий рядок (50px) з інформацією про бота
+      - Розгортання при кліку до 280px з деталями
+      - Закриття при повторному кліку з анімацією (250ms EASE_OUT)
+      - Темна тема (#121212) відповідно до дизайну програми
+      - Іконка ▶/▼ з ротацією при розгортанні
+      - Таблиця без горизонтального скролбара
+    
+    key_classes:
+      
+      - StatisticRowCell extends TableCell<StatisticVw, StatisticVw>
+        purpose: Ячейка таблиці з відображенням основної інформації
+        ui_components:
+          - expandIcon (Label): іконка ▶/▼ (зелений #1BB394)
+          - botInfoLabel (Label): інформація "Bot #X | PAIR | Reset: дата | Total: сума | Grid: сума"
+          - contentBox (HBox): контейнер з іконкою та інформацією
+        styling:
+          - Білий текст на прозорому фоні
+          - Font: Inter 12px, normal weight
+          - Padding: 8px всіх сторін
+          - Alignment: CENTER_LEFT
+        mouse_interaction:
+          - onClick: відкриття/закриття подробної інформації
+          - Ротація іконки з Timeline анімацією (250ms EASE_OUT)
+        methods:
+          - updateItem(StatisticVw, boolean): оновлення вмісту
+      
+      - ExpandableStatisticRow extends TableRow<StatisticVw>
+        purpose: Рядок таблиці з підтримкою розширення/сворачивання
+        fields:
+          - expandedContent (VBox): розгорнута деталь інформація
+          - isExpanded (boolean): прапор стану
+          - EXPANDED_HEIGHT: 280 пікселі
+          - COLLAPSED_HEIGHT: 50 пікселі
+        methods:
+          - toggleExpanded(StatisticVw): перемикання стану
+          - expandRow(StatisticVw): розширення з анімацією
+          - collapseRow(): сворачивання з анімацією
+          - updateItem(StatisticVw, boolean): ініціалізація рядка
+        animations:
+          - Timeline 250ms EASE_OUT для плавного розширення/сворачивання
+          - Автоматичний refresh таблиці після сворачивання
+      
+      - createDetailsPaneForStatistic(StatisticVw): VBox (private static)
+        purpose: Створення детальної панелі інформації
+        layout:
+          - Заголовок: "Bot #X | PAIR" (білий текст, жирний)
+          - GridPane у дві колонки з інформацією:
+            Left Column:
+              - Price Range: значення
+              - Investment: значення з USDT
+              - Grid Count: значення
+              - Created: дата (перші 10 символів)
+            Right Column:
+              - Reset Date: дата
+              - Duration: форматована тривалість (d/h/m)
+              - Total Profit: сума
+              - Grid Profit: сума
+        styling:
+          - Фон: #121212 (як у програмі)
+          - Обводка: #1BB394 1px, border-radius 4
+          - Padding: 12px
+          - Labels: напівпрозорий білий (#FFFFFF opacity 0.6) для назв
+          - Values: повний білий для значень
+          - Font: Inter 11px для назв, 11px для значень
+        on_click: закриття/сворачивання при кліку на деталь
+      
+      - addInfoLine(VBox, String label, String value): void (private static)
+        purpose: Додавання однієї строки інформації
+        creates:
+          - HBox з Label для назви та Label для значення
+          - Напівпрозорий білий для назви, повний білий для значення
+          - FlexBox з розтяжимим значенням (HBox.setHgrow)
+    
+    key_static_methods:
+      - createInteractiveStatisticTable(ObservableList<StatisticVw>): TableView (static)
+        parameters:
+          - statisticList: ObservableList з даними статистики
+        returns: TableView повністю підготована до відображення
+        process:
+          1. Створення TableView із передачею списку
+          2. Встановлення SelectionMode.SINGLE
+          3. Створення однієї колонки "STATISTICS" з StatisticRowCell factory
+          4. Встановлення RowFactory для ExpandableStatisticRow
+      
+      - formatDuration(long minutes): String (private static)
+        parameters: кількість хвилин між датами
+        format: "Xd Yh Zm" (дні години хвилини) або "0m"
+        example: 1440 хвилин = "1d 0h 0m"
+    
+    constants:
+      - formatter: DateTimeFormatter з CommonUtilsModule
+      - ANIMATION_DURATION: 250ms для розгортання/сворачивання
+    
+    color_scheme:
+      - Primary Background: #121212 (темний чорний)
+      - Secondary Background: #1E1E1E (чуть світліше)
+      - Accent Color: #1BB394 (зелений)
+      - Text Color: #FFFFFF (білий)
+      - Text Secondary: #FFFFFF з opacity 0.6 (напівпрозорий)
+      - Borders: #1E1E1E, #1BB394 (залежно від елемента)
+    
+    sizing:
+      - Cell Height Collapsed: 50 пікселі
+      - Cell Height Expanded: 280 пікселі
+      - Animation Duration: 250ms EASE_OUT
+      - Spacing in GridPane: 30px (горизонтально)
+      - Padding: 8-12px для різних елементів
+    
+    user_interactions:
+      1. Рядок видна: "▶ Bot #1 | LDOUSDT | Reset: 2025-10-20 17:35:07 | Total: 0.00 | Grid: 0.00"
+      2. Клік на рядок: розгортання з анімацією, іконка ▶ → ▼
+      3. З'являється деталь інформація в HBox (2 колонки)
+      4. Клік на деталь: закриття з анімацією, іконка ▼ → ▶
+      5. Після закриття: текст знову видно на рядку
+      6. Кілька скидань: кожне додає новий рядок внизу списку
+    
+    dependencies:
+      - ViewModule.StatisticVw: view модель статистики
+      - CommonUtilsModule: formatter для дат
+      - JavaFX Collections, Controls, Animation
+    
+    imports_required:
+      - javafx.animation.*
+      - javafx.geometry.Insets, Pos
+      - javafx.scene.control.*
+      - javafx.scene.layout.HBox, Priority, VBox
+      - javafx.util.Duration
+      - javafx.collections.ObservableList
+      - javafx.beans.property.SimpleBooleanProperty, BooleanProperty
+      - lombok.extern.log4j.Log4j2
+      - java.time.format.DateTimeFormatter
+      - java.time.temporal.ChronoUnit
+    
+    logging:
+      - @Log4j2 аннотація для логування
+      - Вивід при розширенні/сворачиванні рядків
+      - Інформаційні повідомлення про ініціалізацію
+
+# =================== СТРУКТУРА МОДУЛІВ ПО ПРІОРИТЕТАМ (ВЕРСІЯ 1.76) ===================
+
+module_loading_order_v176:
+
+  layer_0_core:
+    - 0: Core - головне ядро системи
+
+  layer_1_utilities_10_40:
+    - 10: CommonUtils - базові утиліти (датформатер, форматери тексту)
+    - 15: MathUtils - математика (BigDecimal, операції)
+    - 20: ParseException - винятки парсингу
+    - 25: ModelDb - Entity класи для Hibernate (додано StatisticDb)
+    - 30: HibernateConfiguration - конфігурація БД, створення SessionFactory
+    - 35: AppConfigurationService - керування конфігурацією застосунку
+
+  layer_2_database_repositories_38_70:
+    - 38: AppPropertyRepository - репозиторій налаштувань
+    - 40: Filter - фільтри символів Binance
+    - 42: GridLevel - модель рівня сітки (immutable)
+    - 44: Symbol - модель торгової пари
+    - 45: Trade - моделі торгових даних (Order, Trade, Balance)
+    - 46: ExchangeInfo - інформація про біржу
+    - 48: GridProfitPair - модель прибутку за рівнем
+    - 50: BnConfiguration - конфігурація Binance API
+
+  layer_3_binance_cache_60_70:
+    - 60: BinanceProvider - провайдер API Binance (вимагає конфігурацію!)
+    - 62: OrderRepository - репозиторій ордерів
+    - 64: TradeRepository - репозиторій угод
+    - 66: TotalsRepository - репозиторій підсумків
+    - 67: BnCacheService - кеш пар (requires BinanceProvider!)
+    - 68: StatisticRepository - репозиторій статистики
+    - 70: GridBotRepository - репозиторій ботів
+
+  layer_4_trading_utils_75_95:
+    - 72: View - View моделі для UI (додано StatisticVw)
+    - 74: TradingUtils - торгові утиліти
+    - 75: GridPreviewService - сервіс превью сітки
+    - 76: BindingUtils - прив'язка даних
+    - 77: GridChart - відрисовка графіків на Canvas
+    - 78: GridButtons - интерактивные кнопки на гридах
+    - 78: ComponentUtils - робота з компонентами UI
+    - 79: FieldValidation - валідація полів
+    - 80: CanvasScroll - керування Canvas з прокруткою
+    - 81: ControllerInitialization - ініціалізація контролерів
+    - 82: WindowControls - кнопки керування вікном
+    - 83: Styles - CSS стилі застосунку
+    - 85: SearchComboBox - пошук в ComboBox
+    - 87: Events - події застосунку
+    - 88: NotificationModule - система сповіщень
+    - 89: LogEvent - події логування
+    - 90: MenuActions - меню та контекстні дії
+    - 91: TableConfiguration - конфігурація таблиць
+
+  layer_5_business_logic_92_115:
+    - 92: ModelMapper - маппінг даних (MapStruct)
+    - 92: TradePaginationModule - пагінація для трейдів
+    - 93: InteractiveStatisticTableModule (NEW! - для інтерактивної таблиці статистики)
+    - 93: StatisticWindowModule (NEW! - управління UI статистики вікна)
+    - 93: NotificationSubscription - підписка на сповіщення
+    - 95: HelpTooltip - довідкові підказки
+    - 97: ExceptionHandler - обробка винятків
+    - 98: NoSymbolFoundException - виняток символу
+    - 99: SymbolFilterNotFoundException - виняток фільтра
+    - 100: BinanceException - винятки Binance
+    - 105: StatisticModule (оновлено для нової архітектури та UI)
+    - 110: ReportService - звіти та очистка логів
+
+  layer_6_ui_modules_120_135:
+    - 120: ConnectionManager - керування підключенням (вимагає BnCacheService!)
+    - 125: BotCreationDialog - діалог створення бота
+    - 128: SettingsDialog - діалог налаштувань
+    - 130: BotCreation - бізнес-логіка створення
+    - 132: SettingsController - логіка контролера налаштувань
+    - 134: BotManagement - керування ботами
+    - 135: TableConfiguration - конфігурація таблиць
+
+  layer_7_main_application_150_160:
+    - 150: ApplicationController - головний контролер застосунку
+    - 155: MainController (оновлено для StatisticModule, StatisticWindowModule та InteractiveStatisticTable)
+    - 160: JavaFXManager - керування JavaFX застосунком
+
+# =================== КАК КОРИСТУВАТИСЯ МАНІФЕСТОМ ===================
+
+usage_guide: |
+  1. ВІДІШЛІТЬ МАНІФЕСТ GPT:
+     "Ось структура проекту GridBot. Виконай задачу: [ваша задача]
+      Попроси тільки потрібні файли."
+
+  2. GPT ЗАПРОСИТЬ ФАЙЛИ:
+     "Мені потрібні файли з модулів: [список модулів]"
+
+  3. ВІДІШЛІТЬ ТІЛЬКИ ПОТРІБНІ ФАЙЛИ:
+     Уникаєте відправки 103 файлів!
+
+  4. GPT ВИКОНАЄ ЗАДАЧУ:
+     З повним розумінням структури та залежностей
+
+# =================== ШВИДКА ДОВІДКА ===================
+
+quick_reference:
+
+  connection_flow: |
+    1. Main.java -> Core.getInstance().initialize()
+    2. Core завантажує всі 103 модулі за залежностями
+    3. ApplicationControllerModule ініціалізує застосунок
+    4. JavaFXManagerModule запускає BNGridBot
+    5. MainController запускає ConnectionManager при підключенні
+
+  bot_lifecycle: |
+    1. CreateBotController -> BotCreationModule.createBotWithValidation()
+    2. GridBotService.createBot() - створення та збереження в БД
+    3. GridBotWorker.start() - запуск фонового потоку
+    4. GridBotWorker.doWork() - безкінечний цикл перевірки ціни
+    5. OrderService.createOrder() - створення ордерів
+    6. TradeService.handleOrderEvent() - обробка угод
+
+  statistic_lifecycle_v176: |
+    1. MainControllerModule.setupBotManagementCallbacks()
+    2. initializeStatisticModule() - створення StatisticModule з репозиторіями
+    3. initializeStatisticTable() - конфігурація через StatisticWindowModule
+    4. StatisticWindowModule.configureStatisticTable() - налаштування таблиці
+    5. InteractiveStatisticTableModule.createInteractiveStatisticTable() - таблиця з розгортанням
+    6. Користувач жме "Reset Statistics" -> onResetBotStatistics()
+    7. Діалог підтвердження -> resetBotStatisticsInBackground()
+    8. Background thread -> StatisticModule.resetBotStatistics()
+    9. Platform.runLater() -> refreshStatisticData()
+    10. Новий рядок з'являється в інтерактивній таблиці
+
+  file_locations:
+    controllers: src/main/java/com/alex/andreiev/bn/gridbot/controller/
+    services: src/main/java/com/alex/andreiev/bn/gridbot/service/
+    workers: src/main/java/com/alex/andreiev/bn/gridbot/worker/
+    modules: src/main/java/com/alex/andreiev/bn/gridbot/modules/
+    core: src/main/java/com/alex/andreiev/bn/gridbot/core/
+    fxml: src/main/resources/com/alex/andreiev/bn/gridbot/
+    resources: src/main/resources/
+
+  key_dependencies:
+    binance-connector-java: API
+    hibernate-core: ORM
+    javafx: UI
+    rxjava3: події
+    mapstruct: маппінг
+    slf4j + log4j2: логування
+    gson, jackson: JSON
+    lombok: генерація коду
+
+# =================== ВАЖЛИВІ ПРИМІТКИ ===================
+
+important_notes: |
+  1. МОДУЛЬНА АРХІТЕКТУРА:
+     - Усі модулі наслідують BaseModule
+     - Пріоритет завантаження визначає порядок ініціалізації
+     - Залежності перевіряються автоматично
+     - Циклічні залежності НЕ допускаються
+
+  2. BINANCE API:
+     - BinanceProvider вимагає конфігурацію API ключів
+     - BnCacheService залежить від BinanceProvider
+     - Синхронізація часу з сервером обов'язкова
+
+  3. DATABASE:
+     - SQLite з WAL режимом для паралельності
+     - Hibernate автоматично створює таблиці
+     - Foreign keys включені для цілісності
+     - SessionFactory - Singleton для всього застосунку
+
+  4. UI & JAVAFX:
+     - MainControllerModule - вся бізнес-логіка (НЕ в FXML контролері)
+     - GridChartModule - відрисовка графіків на Canvas
+     - StatisticWindowModule - централізоване управління UI статистики (NEW!)
+     - InteractiveStatisticTableModule - інтерактивна таблиця статистики (NEW!)
+     - Усі UI операції через Platform.runLater()
+
+  5. EVENTS & OBSERVABLES:
+     - RxJava3 для асинхронних подій
+     - PublishSubject для broadcast подій
+     - Disposables для керування підписками
+
+  6. STATISTIC & ARCHIVE (ОНОВЛЕНО В 1.76):
+     - StatisticModule архівує статистику при сбросі в StatisticDb
+     - StatisticWindowModule управляє стилями та розміром таблиці
+     - InteractiveStatisticTableModule забезпечує розгортання рядків
+     - GridProfitPair зберігає прибуток за рівнями ціни
+     - ReportService очищує логи кожну годину
+
+# =================== ВЕРСІЯ ===================
+
+version_info: |
+  Version: 1.77-1
+  Total Modules: 104
+  New Modules v1.77: 1 (GridButtonsModule)
+  Updated Modules v1.77: 2 (GridChartModule, GridBotWorker)
+  Previous Modules: 103
+  
+  Release Notes v1.77-1:
+  - Fixed GridBotWorker: Added validation to prevent BUY order creation when manual SELL exists at same grid level
+  - Manual SELL orders now properly block automatic BUY order creation at their gridBuyPrice level
+  - Bot continues creating BUY orders on other levels without active manual SELL orders
+  
+  Release Notes v1.77-0:
+  - Added GridButtonsModule for interactive grid action buttons
+  - Updated GridChartModule to integrate button rendering
+  - Buttons positioned right of funds text with green theme styling
+  
+  Previous Release Notes v1.76:
+  - Added InteractiveStatisticTableModule for interactive expandable statistic table with animation

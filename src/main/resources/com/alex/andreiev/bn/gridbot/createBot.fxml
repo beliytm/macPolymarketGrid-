@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.CheckBox?>
+<?import java.lang.String?>
+
+<VBox maxWidth="560.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+
+   <VBox>
+    <HBox id="hBoxCanvas" fx:id="hBoxCanvas" minHeight="280.0" minWidth="500.0" prefHeight="360.0" prefWidth="540.0">
+        <children>
+            <Canvas id="canvasGrid" fx:id="canvasGrid" height="50.0" width="50.0" />
+        </children>
+        <VBox.margin>
+            <Insets bottom="5.0" left="15.0" right="15.0" top="15.0" />
+        </VBox.margin>
+    </HBox>
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <HBox.margin>
+            <Insets bottom="15.0" left="15.0" right="15.0" />
+        </HBox.margin>
+        <Label style="-fx-text-fill: #c0c0c0;" text="Масштаб превью" />
+        <Slider fx:id="zoomSlider"
+            blockIncrement="0.1"
+            majorTickUnit="1.0"
+            max="5.0"
+            min="0.5"
+            minorTickCount="4"
+            showTickLabels="true"
+            showTickMarks="true"
+            value="1.0"
+            HBox.hgrow="ALWAYS"
+            style="-fx-control-inner-background: transparent; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-cursor: h-resize;">
+            <tooltip>
+                <Tooltip maxWidth="300.0" text="Цифры 0.5–5 — только масштаб отрисовки сетки (высота линий). Они не задают цены ордеров. Уровни цен — из «Price range» и геометрии; суммы — из Investment / Grid count / Base amount." wrapText="true" />
+            </tooltip>
+            <styleClass>
+                <String fx:value="custom-slider" />
+            </styleClass>
+        </Slider>
+    </HBox>
+    </VBox>
+   
+    <GridPane hgap="10.0" minWidth="520.0" vgap="8.0" VBox.vgrow="ALWAYS">
+        <columnConstraints>
+            <ColumnConstraints minWidth="130.0" prefWidth="150.0" />
+            <ColumnConstraints fillWidth="true" hgrow="ALWAYS" minWidth="280.0" />
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints prefHeight="32.0" />
+            <RowConstraints minHeight="48.0" prefHeight="56.0" valignment="TOP" />
+            <RowConstraints minHeight="88.0" prefHeight="96.0" valignment="TOP" />
+            <RowConstraints prefHeight="32.0" />
+            <RowConstraints prefHeight="32.0" />
+            <RowConstraints prefHeight="36.0" />
+            <RowConstraints prefHeight="32.0" />
+            <RowConstraints prefHeight="36.0" />
+            <RowConstraints prefHeight="40.0" />
+            <RowConstraints prefHeight="44.0" />
+            <RowConstraints minHeight="40.0" prefHeight="56.0" valignment="TOP" />
+        </rowConstraints>
+        <padding>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+        </padding>
+        <Label text="Asset pair:" GridPane.columnIndex="0" GridPane.rowIndex="0" GridPane.valignment="TOP" />
+        <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+            <children>
+                <ComboBox id="cbAssetPair" fx:id="cbAssetPair"
+                    editable="true"
+                    promptText="Search markets..."
+                    onAction="#cbAssetPairOnAction"
+                    onKeyPressed="#cbAssetPairOnKeyPress"
+                    prefWidth="280.0" />
+                <Label id="lbMarketSchedule" fx:id="lbMarketSchedule" wrapText="true" maxWidth="420.0"
+                    style="-fx-font-size: 10px;" textFill="#9a9a9a" text="" />
+            </children>
+        </VBox>
+
+        <Label fx:id="lbPolyPriceGuide" wrapText="true" maxWidth="520.0" textFill="#c0c0c0"
+               text="Выберите рынок. Цена YES на Polymarket — число от 0 до 1 (доля USDC за 1 YES), как в стакане на сайте. Например 0,42 = 42¢. Нижняя граница сетки должна быть меньше верхней."
+               GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="1" />
+
+        <Label text="Price range (YES):" GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.valignment="TOP" />
+        <VBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+            <children>
+               <HBox alignment="CENTER_LEFT" spacing="10.0">
+                  <TextField id="txtFldStartPrice" fx:id="txtFldStartPrice" accessibleText="Start price YES 0-1" minWidth="100.0" prefWidth="110.0" promptText="0.35" />
+                  <Label text="—" />
+                  <TextField id="txtFldEndPrice" fx:id="txtFldEndPrice" accessibleText="End price YES 0-1" minWidth="100.0" prefWidth="110.0" promptText="0.65" />
+                  <Label id="lbRangeAsset" fx:id="lbRangeAsset" wrapText="true" maxWidth="220.0" />
+               </HBox>
+               <HBox alignment="CENTER_LEFT" spacing="8.0">
+                  <Label text="Быстро:" textFill="#888888" />
+                  <Button mnemonicParsing="false" onAction="#onPresetFullYes" text="0–100&#37;" />
+                  <Button mnemonicParsing="false" onAction="#onPresetWide" text="0.05–0.95" />
+                  <Button mnemonicParsing="false" onAction="#onPresetMid" text="0.35–0.65" />
+                  <Button mnemonicParsing="false" onAction="#onPresetNarrow" text="0.48–0.52" />
+               </HBox>
+               <Label fx:id="lbPriceCents" wrapText="true" maxWidth="500.0" textFill="#9ad9c8" text="" />
+            </children>
+        </VBox>
+
+        <Label minWidth="-Infinity" text="Investment:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+        <HBox alignment="CENTER_LEFT" spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+            <TextField id="txtFldInvestment" fx:id="txtFldInvestment" accessibleText="Investment" prefWidth="120.0" />
+            <Label id="lbInvestmentAsset" fx:id="lbInvestmentAsset" />
+            <CheckBox fx:id="cbUniformInvestment" mnemonicParsing="false" text="Равномерно USDC по уровням" wrapText="true" maxWidth="220.0" />
+        </HBox>
+
+        <Label minWidth="-Infinity" text="Grid count:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+        <HBox alignment="CENTER_LEFT" spacing="10.0" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.rowIndex="4">
+            <children>
+                <TextField id="txtFldGridCount" fx:id="txtFldGridCount" accessibleText="Grid count" prefWidth="120.0" />
+                <Label id="lbOrderPrice" fx:id="lbOrderPrice" textFill="#686666" HBox.hgrow="ALWAYS" />
+            </children>
+        </HBox>
+
+        <Label minWidth="-Infinity" text="Level spacing:" GridPane.columnIndex="0" GridPane.rowIndex="5" GridPane.valignment="CENTER" />
+        <HBox alignment="CENTER_LEFT" spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="5">
+            <children>
+                <HBox alignment="CENTER" spacing="0.0">
+                    <ToggleButton fx:id="tbGridSpacingGeometric" mnemonicParsing="false" text="Geomet"
+                        focusTraversable="false" prefWidth="88.0" minWidth="88.0" maxWidth="88.0"
+                        prefHeight="30.0" minHeight="30.0" maxHeight="30.0" />
+                    <ToggleButton fx:id="tbGridSpacingLinear" mnemonicParsing="false" text=" "
+                        focusTraversable="false" prefWidth="88.0" minWidth="88.0" maxWidth="88.0"
+                        prefHeight="30.0" minHeight="30.0" maxHeight="30.0" />
+                </HBox>
+                <Label textFill="#686666" wrapText="true" maxWidth="320.0"
+                    text="Geomet — шаг по прогрессии; справа — равный шаг цены (равномерная шкала по вертикали)." />
+            </children>
+        </HBox>
+
+        <Label minWidth="-Infinity" text="Geometric ratio:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+        <HBox alignment="CENTER_LEFT" spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="6">
+            <children>
+                <TextField id="txtFldGeometricRatio" fx:id="txtFldGeometricRatio" accessibleText="Geometric ratio" prefWidth="120.0" />
+                <Label text="(default: 1.035)" textFill="#686666" />
+            </children>
+        </HBox>
+
+        <Label minWidth="-Infinity" text="Base Order Amount:" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+        <HBox alignment="CENTER_LEFT" spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="7">
+            <children>
+                <TextField id="txtFldBaseAmount" fx:id="txtFldBaseAmount" accessibleText="Base Amount" prefWidth="120.0" />
+                <Label text="(Polymarket: min ~1 USDC на ордер CLOB; для геометрии — см. валидацию)" textFill="#686666" wrapText="true" maxWidth="360" />
+            </children>
+        </HBox>
+
+        <HBox alignment="CENTER_RIGHT" spacing="15.0" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.halignment="RIGHT" GridPane.rowIndex="8">
+            <Button id="btnOk" minWidth="70.0" mnemonicParsing="false" onAction="#onOkClick" prefWidth="70.0" text="Ok" />
+            <Button id="btnCancel" minWidth="70.0" mnemonicParsing="false" onAction="#onCloseClick" prefWidth="70.0" text="Cancel" />
+        </HBox>
+
+        <Label id="lbError" fx:id="lbError" textFill="#ee1616" wrapText="true" maxWidth="520.0"
+               GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="9">
+            <font>
+                <Font name="System Italic" size="10.0" />
+            </font>
+        </Label>
+
+    </GridPane>
+
+<stylesheets>
+    <String fx:value="data:text/css;charset=utf-8,.custom-slider%20.track%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20-fx-background-color%3A%20transparent%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20-fx-pref-height%3A%2030%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%0A%20%20%20%20%20%20%20%20.custom-slider%20.thumb%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20-fx-background-color%3A%20transparent%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20-fx-border-color%3A%20transparent%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20-fx-pref-width%3A%20100%25%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20-fx-pref-height%3A%2030%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%0A%20%20%20%20%20%20%20%20.custom-slider%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20-fx-cursor%3A%20h-resize%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20-fx-pref-height%3A%2030%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%0A%20%20%20%20%20%20%20%20.custom-slider%20.axis%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20-fx-tick-label-fill%3A%20white%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20-fx-font-size%3A%2010px%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%0A%20%20%20%20%20%20%20%20.custom-slider%20.axis%20.axis-tick-mark%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20-fx-stroke%3A%20%23AAAAAA%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20-fx-stroke-width%3A%201%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%0A%20%20%20%20%20%20%20%20.custom-slider%20.axis%20.axis-minor-tick-mark%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20-fx-stroke%3A%20%23777777%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20-fx-stroke-width%3A%200.5%3B%0A%20%20%20%20%20%20%20%20%7D" />
+</stylesheets>
+</VBox>

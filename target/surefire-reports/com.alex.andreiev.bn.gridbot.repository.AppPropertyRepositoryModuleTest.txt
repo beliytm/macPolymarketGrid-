@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.alex.andreiev.bn.gridbot.repository.AppPropertyRepositoryModuleTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.589 s -- in com.alex.andreiev.bn.gridbot.repository.AppPropertyRepositoryModuleTest

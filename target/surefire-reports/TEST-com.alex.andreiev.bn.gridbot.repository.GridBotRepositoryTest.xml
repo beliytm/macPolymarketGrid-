@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.alex.andreiev.bn.gridbot.repository.GridBotRepositoryTest" time="1.627" tests="7" errors="0" skipped="0" failures="1">
+  <properties>
+    <property name="java.specification.version" value="21"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/Users/beliytm/Desktop/Polymarket/target/test-classes:/Users/beliytm/.m2/repository/org/openjfx/javafx-controls/21/javafx-controls-21.jar:/Users/beliytm/.m2/repository/org/openjfx/javafx-graphics/21/javafx-graphics-21.jar:/Users/beliytm/.m2/repository/org/openjfx/javafx-base/21/javafx-base-21.jar:/Users/beliytm/.m2/repository/org/openjfx/javafx-fxml/21/javafx-fxml-21.jar:/Users/beliytm/.m2/repository/org/openjfx/javafx-web/21/javafx-web-21.jar:/Users/beliytm/.m2/repository/org/openjfx/javafx-web/21/javafx-web-21-mac-aarch64.jar:/Users/beliytm/.m2/repository/org/openjfx/javafx-media/21/javafx-media-21.jar:/Users/beliytm/.m2/repository/org/openjfx/javafx-media/21/javafx-media-21-mac-aarch64.jar:/Users/beliytm/.m2/repository/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar:/Users/beliytm/.m2/repository/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/Users/beliytm/.m2/repository/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar:/Users/beliytm/.m2/repository/org/checkerframework/checker-qual/3.37.0/checker-qual-3.37.0.jar:/Users/beliytm/.m2/repository/com/google/errorprone/error_prone_annotations/2.21.1/error_prone_annotations-2.21.1.jar:/Users/beliytm/.m2/repository/com/google/j2objc/j2objc-annotations/2.8/j2objc-annotations-2.8.jar:/Users/beliytm/.m2/repository/org/xerial/sqlite-jdbc/3.45.1.0/sqlite-jdbc-3.45.1.0.jar:/Users/beliytm/.m2/repository/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar:/Users/beliytm/.m2/repository/jakarta/transaction/jakarta.transaction-api/2.0.1/jakarta.transaction-api-2.0.1.jar:/Users/beliytm/.m2/repository/org/jboss/logging/jboss-logging/3.5.0.Final/jboss-logging-3.5.0.Final.jar:/Users/beliytm/.m2/repository/org/hibernate/common/hibernate-commons-annotations/6.0.6.Final/hibernate-commons-annotations-6.0.6.Final.jar:/Users/beliytm/.m2/repository/io/smallrye/jandex/3.1.2/jandex-3.1.2.jar:/Users/beliytm/.m2/repository/com/fasterxml/classmate/1.5.1/classmate-1.5.1.jar:/Users/beliytm/.m2/repository/net/bytebuddy/byte-buddy/1.14.11/byte-buddy-1.14.11.jar:/Users/beliytm/.m2/repository/jakarta/xml/bind/jakarta.xml.bind-api/4.0.0/jakarta.xml.bind-api-4.0.0.jar:/Users/beliytm/.m2/repository/jakarta/activation/jakarta.activation-api/2.1.0/jakarta.activation-api-2.1.0.jar:/Users/beliytm/.m2/repository/org/glassfish/jaxb/jaxb-runtime/4.0.2/jaxb-runtime-4.0.2.jar:/Users/beliytm/.m2/repository/org/glassfish/jaxb/jaxb-core/4.0.2/jaxb-core-4.0.2.jar:/Users/beliytm/.m2/repository/org/eclipse/angus/angus-activation/2.0.0/angus-activation-2.0.0.jar:/Users/beliytm/.m2/repository/org/glassfish/jaxb/txw2/4.0.2/txw2-4.0.2.jar:/Users/beliytm/.m2/repository/com/sun/istack/istack-commons-runtime/4.1.1/istack-commons-runtime-4.1.1.jar:/Users/beliytm/.m2/repository/jakarta/inject/jakarta.inject-api/2.0.1/jakarta.inject-api-2.0.1.jar:/Users/beliytm/.m2/repository/org/antlr/antlr4-runtime/4.13.0/antlr4-runtime-4.13.0.jar:/Users/beliytm/.m2/repository/org/hibernate/orm/hibernate-community-dialects/6.4.4.Final/hibernate-community-dialects-6.4.4.Final.jar:/Users/beliytm/.m2/repository/org/mapstruct/mapstruct-processor/1.5.5.Final/mapstruct-processor-1.5.5.Final.jar:/Users/beliytm/.m2/repository/com/zaxxer/HikariCP/5.1.0/HikariCP-5.1.0.jar:/Users/beliytm/.m2/repository/org/mockito/mockito-core/5.10.0/mockito-core-5.10.0.jar:/Users/beliytm/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.11/byte-buddy-agent-1.14.11.jar:/Users/beliytm/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:/Users/beliytm/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.0/junit-jupiter-api-5.10.0.jar:/Users/beliytm/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/Users/beliytm/.m2/repository/org/junit/platform/junit-platform-commons/1.10.0/junit-platform-commons-1.10.0.jar:/Users/beliytm/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/Users/beliytm/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.0/junit-jupiter-engine-5.10.0.jar:/Users/beliytm/.m2/repository/org/junit/platform/junit-platform-engine/1.10.0/junit-platform-engine-1.10.0.jar:/Users/beliytm/.m2/repository/org/mockito/mockito-junit-jupiter/5.3.1/mockito-junit-jupiter-5.3.1.jar:"/>
+    <property name="java.vm.vendor" value="Homebrew"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://github.com/Homebrew/homebrew-core/issues"/>
+    <property name="user.timezone" value="Europe/Amsterdam"/>
+    <property name="os.name" value="Mac OS X"/>
+    <property name="java.vm.specification.version" value="21"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="001"/>
+    <property name="sun.boot.library.path" value="/opt/homebrew/Cellar/openjdk@21/21.0.9/libexec/openjdk.jdk/Contents/Home/lib"/>
+    <property name="sun.java.command" value="org.apache.maven.surefire.booter.ForkedBooter /Users/beliytm/Desktop/Polymarket/target/surefire 2026-04-18T21-31-30_599-jvmRun1 surefire-20260418213130836_22tmp surefire_4-20260418213130836_23tmp"/>
+    <property name="http.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="/Users/beliytm/Desktop/Polymarket/target/test-classes:/Users/beliytm/.m2/repository/org/openjfx/javafx-controls/21/javafx-controls-21.jar:/Users/beliytm/.m2/repository/org/openjfx/javafx-graphics/21/javafx-graphics-21.jar:/Users/beliytm/.m2/repository/org/openjfx/javafx-base/21/javafx-base-21.jar:/Users/beliytm/.m2/repository/org/openjfx/javafx-fxml/21/javafx-fxml-21.jar:/Users/beliytm/.m2/repository/org/openjfx/javafx-web/21/javafx-web-21.jar:/Users/beliytm/.m2/repository/org/openjfx/javafx-web/21/javafx-web-21-mac-aarch64.jar:/Users/beliytm/.m2/repository/org/openjfx/javafx-media/21/javafx-media-21.jar:/Users/beliytm/.m2/repository/org/openjfx/javafx-media/21/javafx-media-21-mac-aarch64.jar:/Users/beliytm/.m2/repository/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar:/Users/beliytm/.m2/repository/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/Users/beliytm/.m2/repository/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar:/Users/beliytm/.m2/repository/org/checkerframework/checker-qual/3.37.0/checker-qual-3.37.0.jar:/Users/beliytm/.m2/repository/com/google/errorprone/error_prone_annotations/2.21.1/error_prone_annotations-2.21.1.jar:/Users/beliytm/.m2/repository/com/google/j2objc/j2objc-annotations/2.8/j2objc-annotations-2.8.jar:/Users/beliytm/.m2/repository/org/xerial/sqlite-jdbc/3.45.1.0/sqlite-jdbc-3.45.1.0.jar:/Users/beliytm/.m2/repository/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar:/Users/beliytm/.m2/repository/jakarta/transaction/jakarta.transaction-api/2.0.1/jakarta.transaction-api-2.0.1.jar:/Users/beliytm/.m2/repository/org/jboss/logging/jboss-logging/3.5.0.Final/jboss-logging-3.5.0.Final.jar:/Users/beliytm/.m2/repository/org/hibernate/common/hibernate-commons-annotations/6.0.6.Final/hibernate-commons-annotations-6.0.6.Final.jar:/Users/beliytm/.m2/repository/io/smallrye/jandex/3.1.2/jandex-3.1.2.jar:/Users/beliytm/.m2/repository/com/fasterxml/classmate/1.5.1/classmate-1.5.1.jar:/Users/beliytm/.m2/repository/net/bytebuddy/byte-buddy/1.14.11/byte-buddy-1.14.11.jar:/Users/beliytm/.m2/repository/jakarta/xml/bind/jakarta.xml.bind-api/4.0.0/jakarta.xml.bind-api-4.0.0.jar:/Users/beliytm/.m2/repository/jakarta/activation/jakarta.activation-api/2.1.0/jakarta.activation-api-2.1.0.jar:/Users/beliytm/.m2/repository/org/glassfish/jaxb/jaxb-runtime/4.0.2/jaxb-runtime-4.0.2.jar:/Users/beliytm/.m2/repository/org/glassfish/jaxb/jaxb-core/4.0.2/jaxb-core-4.0.2.jar:/Users/beliytm/.m2/repository/org/eclipse/angus/angus-activation/2.0.0/angus-activation-2.0.0.jar:/Users/beliytm/.m2/repository/org/glassfish/jaxb/txw2/4.0.2/txw2-4.0.2.jar:/Users/beliytm/.m2/repository/com/sun/istack/istack-commons-runtime/4.1.1/istack-commons-runtime-4.1.1.jar:/Users/beliytm/.m2/repository/jakarta/inject/jakarta.inject-api/2.0.1/jakarta.inject-api-2.0.1.jar:/Users/beliytm/.m2/repository/org/antlr/antlr4-runtime/4.13.0/antlr4-runtime-4.13.0.jar:/Users/beliytm/.m2/repository/org/hibernate/orm/hibernate-community-dialects/6.4.4.Final/hibernate-community-dialects-6.4.4.Final.jar:/Users/beliytm/.m2/repository/org/mapstruct/mapstruct-processor/1.5.5.Final/mapstruct-processor-1.5.5.Final.jar:/Users/beliytm/.m2/repository/com/zaxxer/HikariCP/5.1.0/HikariCP-5.1.0.jar:/Users/beliytm/.m2/repository/org/mockito/mockito-core/5.10.0/mockito-core-5.10.0.jar:/Users/beliytm/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.11/byte-buddy-agent-1.14.11.jar:/Users/beliytm/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:/Users/beliytm/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.0/junit-jupiter-api-5.10.0.jar:/Users/beliytm/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/Users/beliytm/.m2/repository/org/junit/platform/junit-platform-commons/1.10.0/junit-platform-commons-1.10.0.jar:/Users/beliytm/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/Users/beliytm/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.0/junit-jupiter-engine-5.10.0.jar:/Users/beliytm/.m2/repository/org/junit/platform/junit-platform-engine/1.10.0/junit-platform-engine-1.10.0.jar:/Users/beliytm/.m2/repository/org/mockito/mockito-junit-jupiter/5.3.1/mockito-junit-jupiter-5.3.1.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/Users/beliytm"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="jdk.module.path" value="/Users/beliytm/Desktop/Polymarket/target/classes:/Users/beliytm/.m2/repository/org/openjfx/javafx-controls/21/javafx-controls-21-mac-aarch64.jar:/Users/beliytm/.m2/repository/org/openjfx/javafx-graphics/21/javafx-graphics-21-mac-aarch64.jar:/Users/beliytm/.m2/repository/org/openjfx/javafx-base/21/javafx-base-21-mac-aarch64.jar:/Users/beliytm/.m2/repository/org/openjfx/javafx-fxml/21/javafx-fxml-21-mac-aarch64.jar:/Users/beliytm/.m2/repository/org/projectlombok/lombok/1.18.30/lombok-1.18.30.jar:/Users/beliytm/.m2/repository/org/apache/logging/log4j/log4j-api/2.22.1/log4j-api-2.22.1.jar:/Users/beliytm/.m2/repository/org/apache/logging/log4j/log4j-core/2.22.1/log4j-core-2.22.1.jar:/Users/beliytm/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.16.1/jackson-databind-2.16.1.jar:/Users/beliytm/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.16.1/jackson-annotations-2.16.1.jar:/Users/beliytm/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.16.1/jackson-core-2.16.1.jar:/Users/beliytm/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.16.1/jackson-datatype-jsr310-2.16.1.jar:/Users/beliytm/.m2/repository/com/google/guava/guava/32.1.3-jre/guava-32.1.3-jre.jar:/Users/beliytm/.m2/repository/org/hibernate/orm/hibernate-core/6.4.4.Final/hibernate-core-6.4.4.Final.jar:/Users/beliytm/.m2/repository/jakarta/persistence/jakarta.persistence-api/3.1.0/jakarta.persistence-api-3.1.0.jar:/Users/beliytm/.m2/repository/io/reactivex/rxjava3/rxjava/3.1.8/rxjava-3.1.8.jar:/Users/beliytm/.m2/repository/org/reactivestreams/reactive-streams/1.0.4/reactive-streams-1.0.4.jar:/Users/beliytm/.m2/repository/org/mapstruct/mapstruct/1.5.5.Final/mapstruct-1.5.5.Final.jar"/>
+    <property name="java.version.date" value="2025-10-21"/>
+    <property name="java.home" value="/opt/homebrew/Cellar/openjdk@21/21.0.9/libexec/openjdk.jdk/Contents/Home"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/Users/beliytm/Desktop/Polymarket"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="apple.awt.application.name" value="ForkedBooter"/>
+    <property name="surefire.real.class.path" value="/Users/beliytm/.m2/repository/org/apache/maven/surefire/surefire-booter/3.2.5/surefire-booter-3.2.5.jar:/Users/beliytm/.m2/repository/org/apache/maven/surefire/surefire-api/3.2.5/surefire-api-3.2.5.jar:/Users/beliytm/.m2/repository/org/apache/maven/surefire/surefire-logger-api/3.2.5/surefire-logger-api-3.2.5.jar:/Users/beliytm/.m2/repository/org/apache/maven/surefire/surefire-shared-utils/3.2.5/surefire-shared-utils-3.2.5.jar:/Users/beliytm/.m2/repository/org/apache/maven/surefire/surefire-extensions-spi/3.2.5/surefire-extensions-spi-3.2.5.jar:/Users/beliytm/Desktop/Polymarket/target/test-classes:/Users/beliytm/.m2/repository/org/openjfx/javafx-controls/21/javafx-controls-21.jar:/Users/beliytm/.m2/repository/org/openjfx/javafx-graphics/21/javafx-graphics-21.jar:/Users/beliytm/.m2/repository/org/openjfx/javafx-base/21/javafx-base-21.jar:/Users/beliytm/.m2/repository/org/openjfx/javafx-fxml/21/javafx-fxml-21.jar:/Users/beliytm/.m2/repository/org/openjfx/javafx-web/21/javafx-web-21.jar:/Users/beliytm/.m2/repository/org/openjfx/javafx-web/21/javafx-web-21-mac-aarch64.jar:/Users/beliytm/.m2/repository/org/openjfx/javafx-media/21/javafx-media-21.jar:/Users/beliytm/.m2/repository/org/openjfx/javafx-media/21/javafx-media-21-mac-aarch64.jar:/Users/beliytm/.m2/repository/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar:/Users/beliytm/.m2/repository/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar:/Users/beliytm/.m2/repository/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar:/Users/beliytm/.m2/repository/org/checkerframework/checker-qual/3.37.0/checker-qual-3.37.0.jar:/Users/beliytm/.m2/repository/com/google/errorprone/error_prone_annotations/2.21.1/error_prone_annotations-2.21.1.jar:/Users/beliytm/.m2/repository/com/google/j2objc/j2objc-annotations/2.8/j2objc-annotations-2.8.jar:/Users/beliytm/.m2/repository/org/xerial/sqlite-jdbc/3.45.1.0/sqlite-jdbc-3.45.1.0.jar:/Users/beliytm/.m2/repository/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar:/Users/beliytm/.m2/repository/jakarta/transaction/jakarta.transaction-api/2.0.1/jakarta.transaction-api-2.0.1.jar:/Users/beliytm/.m2/repository/org/jboss/logging/jboss-logging/3.5.0.Final/jboss-logging-3.5.0.Final.jar:/Users/beliytm/.m2/repository/org/hibernate/common/hibernate-commons-annotations/6.0.6.Final/hibernate-commons-annotations-6.0.6.Final.jar:/Users/beliytm/.m2/repository/io/smallrye/jandex/3.1.2/jandex-3.1.2.jar:/Users/beliytm/.m2/repository/com/fasterxml/classmate/1.5.1/classmate-1.5.1.jar:/Users/beliytm/.m2/repository/net/bytebuddy/byte-buddy/1.14.11/byte-buddy-1.14.11.jar:/Users/beliytm/.m2/repository/jakarta/xml/bind/jakarta.xml.bind-api/4.0.0/jakarta.xml.bind-api-4.0.0.jar:/Users/beliytm/.m2/repository/jakarta/activation/jakarta.activation-api/2.1.0/jakarta.activation-api-2.1.0.jar:/Users/beliytm/.m2/repository/org/glassfish/jaxb/jaxb-runtime/4.0.2/jaxb-runtime-4.0.2.jar:/Users/beliytm/.m2/repository/org/glassfish/jaxb/jaxb-core/4.0.2/jaxb-core-4.0.2.jar:/Users/beliytm/.m2/repository/org/eclipse/angus/angus-activation/2.0.0/angus-activation-2.0.0.jar:/Users/beliytm/.m2/repository/org/glassfish/jaxb/txw2/4.0.2/txw2-4.0.2.jar:/Users/beliytm/.m2/repository/com/sun/istack/istack-commons-runtime/4.1.1/istack-commons-runtime-4.1.1.jar:/Users/beliytm/.m2/repository/jakarta/inject/jakarta.inject-api/2.0.1/jakarta.inject-api-2.0.1.jar:/Users/beliytm/.m2/repository/org/antlr/antlr4-runtime/4.13.0/antlr4-runtime-4.13.0.jar:/Users/beliytm/.m2/repository/org/hibernate/orm/hibernate-community-dialects/6.4.4.Final/hibernate-community-dialects-6.4.4.Final.jar:/Users/beliytm/.m2/repository/org/mapstruct/mapstruct-processor/1.5.5.Final/mapstruct-processor-1.5.5.Final.jar:/Users/beliytm/.m2/repository/com/zaxxer/HikariCP/5.1.0/HikariCP-5.1.0.jar:/Users/beliytm/.m2/repository/org/mockito/mockito-core/5.10.0/mockito-core-5.10.0.jar:/Users/beliytm/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.11/byte-buddy-agent-1.14.11.jar:/Users/beliytm/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:/Users/beliytm/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.10.0/junit-jupiter-api-5.10.0.jar:/Users/beliytm/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/Users/beliytm/.m2/repository/org/junit/platform/junit-platform-commons/1.10.0/junit-platform-commons-1.10.0.jar:/Users/beliytm/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/Users/beliytm/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.10.0/junit-jupiter-engine-5.10.0.jar:/Users/beliytm/.m2/repository/org/junit/platform/junit-platform-engine/1.10.0/junit-platform-engine-1.10.0.jar:/Users/beliytm/.m2/repository/org/mockito/mockito-junit-jupiter/5.3.1/mockito-junit-jupiter-5.3.1.jar:/Users/beliytm/.m2/repository/org/apache/maven/surefire/surefire-junit-platform/3.2.5/surefire-junit-platform-3.2.5.jar:/Users/beliytm/.m2/repository/org/apache/maven/surefire/common-java5/3.2.5/common-java5-3.2.5.jar:/Users/beliytm/.m2/repository/org/junit/platform/junit-platform-launcher/1.10.0/junit-platform-launcher-1.10.0.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="ftp.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+    <property name="java.runtime.version" value="21.0.9"/>
+    <property name="user.name" value="beliytm"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="15.6.1"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Homebrew"/>
+    <property name="localRepository" value="/Users/beliytm/.m2/repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/Homebrew/homebrew-core/issues"/>
+    <property name="java.io.tmpdir" value="/var/folders/st/0pj036l12cdd6b_5bzpxw7280000gn/T/"/>
+    <property name="com.zaxxer.hikari.pool_number" value="1"/>
+    <property name="java.version" value="21.0.9"/>
+    <property name="user.dir" value="/Users/beliytm/Desktop/Polymarket"/>
+    <property name="os.arch" value="aarch64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.util.logging.manager" value="org.apache.logging.log4j.jul.LogManager"/>
+    <property name="java.library.path" value="/Users/beliytm/Library/Java/Extensions:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java:."/>
+    <property name="java.vm.info" value="mixed mode"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vendor" value="Homebrew"/>
+    <property name="java.vm.version" value="21.0.9"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeBig"/>
+    <property name="socksNonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+    <property name="java.class.version" value="65.0"/>
+  </properties>
+  <testcase name="disableBot" classname="com.alex.andreiev.bn.gridbot.repository.GridBotRepositoryTest" time="0.217">
+    <system-out><![CDATA[DEBUG StatusConsoleListener Ignoring java.net.SocketException: Operation not permitted, setting hostName to 'unknown'
+DEBUG StatusConsoleListener null null initializing configuration org.apache.logging.log4j.core.config.properties.PropertiesConfiguration@72cf2de5
+DEBUG StatusConsoleListener PluginManager 'Core' found 131 plugins
+DEBUG StatusConsoleListener PluginManager 'Level' found 0 plugins
+DEBUG StatusConsoleListener PluginManager 'Lookup' found 16 plugins
+DEBUG StatusConsoleListener Building Plugin[name=logger, class=org.apache.logging.log4j.core.config.LoggerConfig].
+DEBUG StatusConsoleListener PluginManager 'TypeConverter' found 26 plugins
+DEBUG StatusConsoleListener LoggerConfig$Builder(additivity="null", level="WARN", levelAndRefs="null", name="org.hibernate.type.descriptor.sql", includeLocation="null", ={}, ={}, Configuration(LoggingConfiguration), Filter=null)
+DEBUG StatusConsoleListener Building Plugin[name=logger, class=org.apache.logging.log4j.core.config.LoggerConfig].
+DEBUG StatusConsoleListener LoggerConfig$Builder(additivity="null", level="WARN", levelAndRefs="null", name="org.hibernate", includeLocation="null", ={}, ={}, Configuration(LoggingConfiguration), Filter=null)
+DEBUG StatusConsoleListener Building Plugin[name=logger, class=org.apache.logging.log4j.core.config.LoggerConfig].
+DEBUG StatusConsoleListener LoggerConfig$Builder(additivity="null", level="WARN", levelAndRefs="null", name="org.hibernate.SQL", includeLocation="null", ={}, ={}, Configuration(LoggingConfiguration), Filter=null)
+DEBUG StatusConsoleListener Building Plugin[name=AppenderRef, class=org.apache.logging.log4j.core.config.AppenderRef].
+DEBUG StatusConsoleListener createAppenderRef(ref="rollingFileLogger", level="null", Filter=null)
+DEBUG StatusConsoleListener Building Plugin[name=AppenderRef, class=org.apache.logging.log4j.core.config.AppenderRef].
+DEBUG StatusConsoleListener createAppenderRef(ref="consoleLogger", level="null", Filter=null)
+DEBUG StatusConsoleListener Building Plugin[name=root, class=org.apache.logging.log4j.core.config.LoggerConfig$RootLogger].
+DEBUG StatusConsoleListener LoggerConfig$RootLogger$Builder(additivity="null", level="DEBUG", levelAndRefs="null", includeLocation="null", ={rollingFileLogger, consoleLogger}, ={}, Configuration(LoggingConfiguration), Filter=null)
+DEBUG StatusConsoleListener Building Plugin[name=loggers, class=org.apache.logging.log4j.core.config.LoggersPlugin].
+DEBUG StatusConsoleListener createLoggers(={org.hibernate.type.descriptor.sql, org.hibernate, org.hibernate.SQL, root})
+DEBUG StatusConsoleListener Building Plugin[name=layout, class=org.apache.logging.log4j.core.layout.PatternLayout].
+DEBUG StatusConsoleListener PatternLayout$Builder(pattern="%d{yyyy-MM-dd HH:mm:ss} %p %c{1.} [%t] %m%n", PatternSelector=null, Configuration(LoggingConfiguration), Replace=null, charset="null", alwaysWriteExceptions="null", disableAnsi="null", noConsoleNoAnsi="null", header="null", footer="null")
+DEBUG StatusConsoleListener PluginManager 'Converter' found 45 plugins
+DEBUG StatusConsoleListener Building Plugin[name=SizeBasedTriggeringPolicy, class=org.apache.logging.log4j.core.appender.rolling.SizeBasedTriggeringPolicy].
+DEBUG StatusConsoleListener createPolicy(size="8 MB")
+DEBUG StatusConsoleListener Building Plugin[name=Policies, class=org.apache.logging.log4j.core.appender.rolling.CompositeTriggeringPolicy].
+DEBUG StatusConsoleListener createPolicy(={SizeBasedTriggeringPolicy(size=8388608)})
+DEBUG StatusConsoleListener Building Plugin[name=DefaultRolloverStrategy, class=org.apache.logging.log4j.core.appender.rolling.DefaultRolloverStrategy].
+DEBUG StatusConsoleListener DefaultRolloverStrategy$Builder(max="10", min="null", fileIndex="null", compressionLevel="null", ={}, stopCustomActionsOnError="null", tempCompressedFilePattern="null", Configuration(LoggingConfiguration))
+DEBUG StatusConsoleListener Building Plugin[name=appender, class=org.apache.logging.log4j.core.appender.RollingFileAppender].
+DEBUG StatusConsoleListener RollingFileAppender$Builder(fileName="logs/bn_grid_bot.log", filePattern="logs/bn_grid_bot-%i-%d{yyyy-MM-dd}.log", append="null", locking="null", Policies(CompositeTriggeringPolicy(policies=[SizeBasedTriggeringPolicy(size=8388608)])), DefaultRolloverStrategy(DefaultRolloverStrategy(min=1, max=10, useMax=true)), advertise="null", advertiseUri="null", createOnDemand="null", filePermissions="null", fileOwner="null", fileGroup="null", bufferedIo="null", bufferSize="null", immediateFlush="null", ignoreExceptions="null", PatternLayout(%d{yyyy-MM-dd HH:mm:ss} %p %c{1.} [%t] %m%n), name="rollingFileLogger", Configuration(LoggingConfiguration), Filter=null, ={})
+DEBUG StatusConsoleListener Returning file creation time for /Users/beliytm/Desktop/Polymarket/logs/bn_grid_bot.log
+DEBUG StatusConsoleListener Starting RollingFileManager logs/bn_grid_bot.log
+DEBUG StatusConsoleListener PluginManager 'FileConverter' found 2 plugins
+DEBUG StatusConsoleListener Setting prev file time to 2026-04-17T21:03:27.000+0200
+DEBUG StatusConsoleListener Initializing triggering policy CompositeTriggeringPolicy(policies=[SizeBasedTriggeringPolicy(size=8388608)])
+DEBUG StatusConsoleListener Initializing triggering policy SizeBasedTriggeringPolicy(size=8388608)
+DEBUG StatusConsoleListener Building Plugin[name=filter, class=org.apache.logging.log4j.core.filter.ThresholdFilter].
+DEBUG StatusConsoleListener createFilter(level="INFO", onMatch="ACCEPT", onMismatch="DENY")
+DEBUG StatusConsoleListener Building Plugin[name=layout, class=org.apache.logging.log4j.core.layout.PatternLayout].
+DEBUG StatusConsoleListener PatternLayout$Builder(pattern="%highlight{%d{yyyy-MM-dd HH:mm:ss} %p %c{1.} [%t] - %m%n}", PatternSelector=null, Configuration(LoggingConfiguration), Replace=null, charset="null", alwaysWriteExceptions="null", disableAnsi="null", noConsoleNoAnsi="null", header="null", footer="null")
+DEBUG StatusConsoleListener Building Plugin[name=appender, class=org.apache.logging.log4j.core.appender.ConsoleAppender].
+DEBUG StatusConsoleListener ConsoleAppender$Builder(target="null", follow="null", direct="null", bufferedIo="null", bufferSize="null", immediateFlush="null", ignoreExceptions="null", PatternLayout(%highlight{%d{yyyy-MM-dd HH:mm:ss} %p %c{1.} [%t] - %m%n}), name="consoleLogger", Configuration(LoggingConfiguration), ThresholdFilter(INFO), ={})
+DEBUG StatusConsoleListener Starting OutputStreamManager SYSTEM_OUT.false.false
+DEBUG StatusConsoleListener Building Plugin[name=appenders, class=org.apache.logging.log4j.core.config.AppendersPlugin].
+DEBUG StatusConsoleListener createAppenders(={rollingFileLogger, consoleLogger})
+DEBUG StatusConsoleListener Configuration org.apache.logging.log4j.core.config.properties.PropertiesConfiguration@72cf2de5 initialized
+DEBUG StatusConsoleListener Starting configuration org.apache.logging.log4j.core.config.properties.PropertiesConfiguration@72cf2de5
+DEBUG StatusConsoleListener Started configuration org.apache.logging.log4j.core.config.properties.PropertiesConfiguration@72cf2de5 OK.
+DEBUG StatusConsoleListener Shutting down OutputStreamManager SYSTEM_OUT.false.false-1
+DEBUG StatusConsoleListener OutputStream closed
+DEBUG StatusConsoleListener Shut down OutputStreamManager SYSTEM_OUT.false.false-1, all resources released: true
+DEBUG StatusConsoleListener Appender DefaultConsole-1 stopped with status true
+DEBUG StatusConsoleListener Stopped org.apache.logging.log4j.core.config.DefaultConfiguration@4ce1d6d0 OK
+DEBUG StatusConsoleListener Registering MBean org.apache.logging.log4j2:type=3bfdc050
+DEBUG StatusConsoleListener Registering MBean org.apache.logging.log4j2:type=3bfdc050,component=StatusLogger
+DEBUG StatusConsoleListener Registering MBean org.apache.logging.log4j2:type=3bfdc050,component=ContextSelector
+DEBUG StatusConsoleListener Registering MBean org.apache.logging.log4j2:type=3bfdc050,component=Loggers,name=
+DEBUG StatusConsoleListener Registering MBean org.apache.logging.log4j2:type=3bfdc050,component=Loggers,name=org.hibernate.SQL
+DEBUG StatusConsoleListener Registering MBean org.apache.logging.log4j2:type=3bfdc050,component=Loggers,name=org.hibernate.type.descriptor.sql
+DEBUG StatusConsoleListener Registering MBean org.apache.logging.log4j2:type=3bfdc050,component=Loggers,name=org.hibernate
+DEBUG StatusConsoleListener Registering MBean org.apache.logging.log4j2:type=3bfdc050,component=Appenders,name=rollingFileLogger
+DEBUG StatusConsoleListener Registering MBean org.apache.logging.log4j2:type=3bfdc050,component=Appenders,name=consoleLogger
+DEBUG StatusConsoleListener org.apache.logging.log4j.core.util.SystemClock supports precise timestamps.
+DEBUG StatusConsoleListener Reconfiguration complete for context[name=3bfdc050] at URI /Users/beliytm/Desktop/Polymarket/target/classes/log4j2.properties (org.apache.logging.log4j.core.LoggerContext@74f7d1d2) with optional ClassLoader: null
+DEBUG StatusConsoleListener Shutdown hook enabled. Registering a new one.
+DEBUG StatusConsoleListener LoggerContext[name=3bfdc050, org.apache.logging.log4j.core.LoggerContext@74f7d1d2] started OK.
+]]></system-out>
+    <system-err><![CDATA[Could not load Logmanager "org.apache.logging.log4j.jul.LogManager"
+java.lang.ClassNotFoundException: org.apache.logging.log4j.jul.LogManager
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)
+	at java.logging/java.util.logging.LogManager$1.run(LogManager.java:239)
+	at java.logging/java.util.logging.LogManager$1.run(LogManager.java:223)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:319)
+	at java.logging/java.util.logging.LogManager.<clinit>(LogManager.java:222)
+	at java.logging/java.util.logging.Logger.demandLogger(Logger.java:650)
+	at java.logging/java.util.logging.Logger.getLogger(Logger.java:720)
+	at java.logging/java.util.logging.Logger.getLogger(Logger.java:703)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.setupJunitLogger(JUnitPlatformProvider.java:133)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:116)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+]]></system-err>
+  </testcase>
+  <testcase name="delete" classname="com.alex.andreiev.bn.gridbot.repository.GridBotRepositoryTest" time="0.012"/>
+  <testcase name="findDisabledBots" classname="com.alex.andreiev.bn.gridbot.repository.GridBotRepositoryTest" time="0.005"/>
+  <testcase name="deleteBot" classname="com.alex.andreiev.bn.gridbot.repository.GridBotRepositoryTest" time="0.049"/>
+  <testcase name="findAllBots" classname="com.alex.andreiev.bn.gridbot.repository.GridBotRepositoryTest" time="0.005"/>
+  <testcase name="getGridProfit" classname="com.alex.andreiev.bn.gridbot.repository.GridBotRepositoryTest" time="0.019">
+    <failure message="expected: &lt;0.97&gt; but was: &lt;0.0&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: expected: <0.97> but was: <0.0>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:894)
+	at com.alex.andreiev.bn.gridbot@1.0-SNAPSHOT/com.alex.andreiev.bn.gridbot.repository.GridBotRepositoryTest.getGridProfit(GridBotRepositoryTest.java:138)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></failure>
+    <system-out><![CDATA[&amp#27;[32m2026-04-18 21:31:41 INFO m.GridBotRepositoryModule [main] - Bot 1: getGridProfit() - Grid profit: 0.0
+&amp#27;[m]]></system-out>
+  </testcase>
+  <testcase name="findActiveBots" classname="com.alex.andreiev.bn.gridbot.repository.GridBotRepositoryTest" time="0.013"/>
+</testsuite>

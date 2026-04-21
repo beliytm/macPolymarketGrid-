@@ -1,0 +1,9 @@
+com/alex/andreiev/bn/gridbot/DbTest.class
+com/alex/andreiev/bn/gridbot/repository/OrderRepositoryTest.class
+com/alex/andreiev/bn/gridbot/repository/TradeRepositoryTest.class
+com/alex/andreiev/bn/gridbot/utils/TradingUtilsTest.class
+com/alex/andreiev/bn/gridbot/repository/GridBotRepositoryTest.class
+com/alex/andreiev/bn/gridbot/DataProvider.class
+com/alex/andreiev/bn/gridbot/repository/AppPropertyRepositoryModuleTest.class
+com/alex/andreiev/bn/gridbot/mapper/ModelMapperModuleTest.class
+com/alex/andreiev/bn/gridbot/repository/TotalsRepositoryTest.class

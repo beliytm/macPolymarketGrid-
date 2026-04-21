@@ -1,0 +1,283 @@
+2026-04-17 21:26:27 INFO c.a.a.b.g.BNGridBot [main] Launching the app...
+2026-04-17 21:26:32 INFO o.h.Version [JavaFX Application Thread] HHH000412: Hibernate ORM core version [WORKING]
+2026-04-17 21:26:32 INFO o.h.c.i.RegionFactoryInitiator [JavaFX Application Thread] HHH000026: Second-level cache disabled
+2026-04-17 21:26:32 INFO o.h.e.j.c.i.ConnectionProviderInitiator [JavaFX Application Thread] HHH000130: Instantiating explicit connection provider: com.zaxxer.hikari.hibernate.HikariConnectionProvider
+2026-04-17 21:26:33 INFO o.h.e.t.j.p.i.JtaPlatformInitiator [JavaFX Application Thread] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-17 21:26:33 INFO o.h.c.i.RegionFactoryInitiator [JavaFX Application Thread] HHH000026: Second-level cache disabled
+2026-04-17 21:26:33 INFO o.h.e.j.c.i.ConnectionProviderInitiator [JavaFX Application Thread] HHH000130: Instantiating explicit connection provider: com.zaxxer.hikari.hibernate.HikariConnectionProvider
+2026-04-17 21:26:34 INFO o.h.e.t.j.p.i.JtaPlatformInitiator [JavaFX Application Thread] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-17 21:26:34 INFO m.MainControllerModule [JavaFX Application Thread] Creating interactive statistic table with ObservableList
+2026-04-17 21:26:34 INFO m.MainControllerModule [JavaFX Application Thread] Interactive statistic table initialized
+2026-04-17 21:26:34 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Initial style applied: -fx-background-color: transparent;-fx-text-fill: white;-fx-cursor: hand;-fx-padding: 6 10 6 10;-fx-background-radius: 0;-fx-border-radius: 0;-fx-border-width: 0;-fx-background-insets: 0;
+2026-04-17 21:26:34 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Button ID: telegramBtn, Parent: HBox@95cc931
+2026-04-17 21:26:34 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Hover handlers registered successfully
+2026-04-17 21:26:34 INFO m.StylesModule [JavaFX Application Thread] [StylesModule] Applying global styles to scene: javafx.scene.Scene@417ddf24
+2026-04-17 21:26:34 INFO m.StylesModule [JavaFX Application Thread] [StylesModule] globalStyle contains telegramBtn: true
+2026-04-17 21:26:34 INFO m.StylesModule [JavaFX Application Thread] [StylesModule] Total stylesheets on scene: 2
+2026-04-17 21:26:34 INFO m.StylesModule [JavaFX Application Thread] [StylesModule] All styles applied successfully
+2026-04-17 21:26:59 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] HOVER ON — style: -fx-background-color: #1BB394;-fx-text-fill: white;-fx-cursor: hand;-fx-padding: 6 10 6 10;-fx-background-radius: 0;-fx-border-radius: 0;-fx-border-width: 0;-fx-background-insets: 0;
+2026-04-17 21:27:00 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] HOVER OFF — style: -fx-background-color: transparent;-fx-text-fill: white;-fx-cursor: hand;-fx-padding: 6 10 6 10;-fx-background-radius: 0;-fx-border-radius: 0;-fx-border-width: 0;-fx-background-insets: 0;
+2026-04-17 21:27:03 INFO m.NotificationModule [JavaFX Application Thread] Подключение к Polymarket CLOB...
+2026-04-17 21:27:03 ERROR m.NotificationModule [JavaFX Application Thread] Polymarket: Некорректный приватный ключ: нужны ровно 64 hex-символа (32 байта), как в экспорте кошелька. Уберите пробелы и переносы строк, при необходимости добавьте префикс 0x. Seed-фразу сюда вводить нельзя — только приватный ключ.
+2026-04-17 21:27:03 ERROR m.NotificationModule [JavaFX Application Thread] Не удалось подключиться к Polymarket
+2026-04-17 21:27:10 INFO m.NotificationModule [JavaFX Application Thread] Скопировано строк лога: 4
+2026-04-17 21:28:32 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] HOVER ON — style: -fx-background-color: #1BB394;-fx-text-fill: white;-fx-cursor: hand;-fx-padding: 6 10 6 10;-fx-background-radius: 0;-fx-border-radius: 0;-fx-border-width: 0;-fx-background-insets: 0;
+2026-04-17 21:28:32 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] HOVER OFF — style: -fx-background-color: transparent;-fx-text-fill: white;-fx-cursor: hand;-fx-padding: 6 10 6 10;-fx-background-radius: 0;-fx-border-radius: 0;-fx-border-width: 0;-fx-background-insets: 0;
+2026-04-17 21:28:33 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] HOVER ON — style: -fx-background-color: #1BB394;-fx-text-fill: white;-fx-cursor: hand;-fx-padding: 6 10 6 10;-fx-background-radius: 0;-fx-border-radius: 0;-fx-border-width: 0;-fx-background-insets: 0;
+2026-04-17 21:28:33 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] HOVER OFF — style: -fx-background-color: transparent;-fx-text-fill: white;-fx-cursor: hand;-fx-padding: 6 10 6 10;-fx-background-radius: 0;-fx-border-radius: 0;-fx-border-width: 0;-fx-background-insets: 0;
+2026-04-17 21:28:37 INFO c.a.a.b.g.BNGridBot [main] Launching the app...
+2026-04-17 21:28:43 INFO o.h.Version [JavaFX Application Thread] HHH000412: Hibernate ORM core version [WORKING]
+2026-04-17 21:28:43 INFO o.h.c.i.RegionFactoryInitiator [JavaFX Application Thread] HHH000026: Second-level cache disabled
+2026-04-17 21:28:43 INFO o.h.e.j.c.i.ConnectionProviderInitiator [JavaFX Application Thread] HHH000130: Instantiating explicit connection provider: com.zaxxer.hikari.hibernate.HikariConnectionProvider
+2026-04-17 21:28:44 INFO o.h.e.t.j.p.i.JtaPlatformInitiator [JavaFX Application Thread] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-17 21:28:44 INFO o.h.c.i.RegionFactoryInitiator [JavaFX Application Thread] HHH000026: Second-level cache disabled
+2026-04-17 21:28:44 INFO o.h.e.j.c.i.ConnectionProviderInitiator [JavaFX Application Thread] HHH000130: Instantiating explicit connection provider: com.zaxxer.hikari.hibernate.HikariConnectionProvider
+2026-04-17 21:28:44 INFO o.h.e.t.j.p.i.JtaPlatformInitiator [JavaFX Application Thread] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-17 21:28:44 INFO m.MainControllerModule [JavaFX Application Thread] Creating interactive statistic table with ObservableList
+2026-04-17 21:28:44 INFO m.MainControllerModule [JavaFX Application Thread] Interactive statistic table initialized
+2026-04-17 21:28:44 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Initial style applied: -fx-background-color: transparent;-fx-text-fill: white;-fx-cursor: hand;-fx-padding: 6 10 6 10;-fx-background-radius: 0;-fx-border-radius: 0;-fx-border-width: 0;-fx-background-insets: 0;
+2026-04-17 21:28:44 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Button ID: telegramBtn, Parent: HBox@95cc931
+2026-04-17 21:28:44 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Hover handlers registered successfully
+2026-04-17 21:28:44 INFO m.StylesModule [JavaFX Application Thread] [StylesModule] Applying global styles to scene: javafx.scene.Scene@7067e86a
+2026-04-17 21:28:44 INFO m.StylesModule [JavaFX Application Thread] [StylesModule] globalStyle contains telegramBtn: true
+2026-04-17 21:28:44 INFO m.StylesModule [JavaFX Application Thread] [StylesModule] Total stylesheets on scene: 2
+2026-04-17 21:28:44 INFO m.StylesModule [JavaFX Application Thread] [StylesModule] All styles applied successfully
+2026-04-17 21:28:45 INFO m.NotificationModule [JavaFX Application Thread] Подключение к Polymarket (попытка 1/3)...
+2026-04-17 21:28:45 INFO m.NotificationModule [JavaFX Application Thread] Подключение к Polymarket CLOB...
+2026-04-17 21:28:45 ERROR m.NotificationModule [JavaFX Application Thread] Polymarket: Cannot run program "node" (in directory "/Users/beliytm/Desktop/Polymarket/polymarket-bridge"): Exec failed, error: 2 (No such file or directory) 
+2026-04-17 21:28:50 INFO m.NotificationModule [JavaFX Application Thread] Скопировано строк лога: 4
+2026-04-17 21:29:15 INFO m.NotificationModule [JavaFX Application Thread] Подключение к Polymarket (попытка 2/3)...
+2026-04-17 21:29:15 INFO m.NotificationModule [JavaFX Application Thread] Подключение к Polymarket CLOB...
+2026-04-17 21:29:15 ERROR m.NotificationModule [JavaFX Application Thread] Polymarket: Cannot run program "node" (in directory "/Users/beliytm/Desktop/Polymarket/polymarket-bridge"): Exec failed, error: 2 (No such file or directory) 
+2026-04-17 21:31:39 INFO c.a.a.b.g.BNGridBot [main] Launching the app...
+2026-04-17 21:31:44 INFO o.h.Version [JavaFX Application Thread] HHH000412: Hibernate ORM core version [WORKING]
+2026-04-17 21:31:44 INFO o.h.c.i.RegionFactoryInitiator [JavaFX Application Thread] HHH000026: Second-level cache disabled
+2026-04-17 21:31:44 INFO o.h.e.j.c.i.ConnectionProviderInitiator [JavaFX Application Thread] HHH000130: Instantiating explicit connection provider: com.zaxxer.hikari.hibernate.HikariConnectionProvider
+2026-04-17 21:31:45 INFO o.h.e.t.j.p.i.JtaPlatformInitiator [JavaFX Application Thread] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-17 21:31:46 INFO o.h.c.i.RegionFactoryInitiator [JavaFX Application Thread] HHH000026: Second-level cache disabled
+2026-04-17 21:31:46 INFO o.h.e.j.c.i.ConnectionProviderInitiator [JavaFX Application Thread] HHH000130: Instantiating explicit connection provider: com.zaxxer.hikari.hibernate.HikariConnectionProvider
+2026-04-17 21:31:46 INFO o.h.e.t.j.p.i.JtaPlatformInitiator [JavaFX Application Thread] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-17 21:31:46 INFO m.MainControllerModule [JavaFX Application Thread] Creating interactive statistic table with ObservableList
+2026-04-17 21:31:46 INFO m.MainControllerModule [JavaFX Application Thread] Interactive statistic table initialized
+2026-04-17 21:31:46 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Initial style applied: -fx-background-color: transparent;-fx-text-fill: white;-fx-cursor: hand;-fx-padding: 6 10 6 10;-fx-background-radius: 0;-fx-border-radius: 0;-fx-border-width: 0;-fx-background-insets: 0;
+2026-04-17 21:31:46 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Button ID: telegramBtn, Parent: HBox@95cc931
+2026-04-17 21:31:46 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Hover handlers registered successfully
+2026-04-17 21:31:46 INFO m.StylesModule [JavaFX Application Thread] [StylesModule] Applying global styles to scene: javafx.scene.Scene@7067e86a
+2026-04-17 21:31:46 INFO m.StylesModule [JavaFX Application Thread] [StylesModule] globalStyle contains telegramBtn: true
+2026-04-17 21:31:46 INFO m.StylesModule [JavaFX Application Thread] [StylesModule] Total stylesheets on scene: 2
+2026-04-17 21:31:46 INFO m.StylesModule [JavaFX Application Thread] [StylesModule] All styles applied successfully
+2026-04-17 21:31:47 INFO m.NotificationModule [JavaFX Application Thread] Подключение к Polymarket (попытка 1/3)...
+2026-04-17 21:31:47 INFO m.NotificationModule [JavaFX Application Thread] Подключение к Polymarket CLOB...
+2026-04-17 21:32:00 INFO o.h.c.i.RegionFactoryInitiator [ForkJoinPool.commonPool-worker-1] HHH000026: Second-level cache disabled
+2026-04-17 21:32:00 INFO o.h.e.j.c.i.ConnectionProviderInitiator [ForkJoinPool.commonPool-worker-1] HHH000130: Instantiating explicit connection provider: com.zaxxer.hikari.hibernate.HikariConnectionProvider
+2026-04-17 21:32:00 INFO o.h.e.t.j.p.i.JtaPlatformInitiator [ForkJoinPool.commonPool-worker-1] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-17 21:32:00 INFO m.ReportServiceModule [ForkJoinPool.commonPool-worker-1] UI logs cleanup service started - cleanup every hour
+2026-04-17 21:32:00 INFO m.NotificationModule [JavaFX Application Thread] Polymarket: сессия и рынки загружены
+2026-04-17 21:32:00 INFO m.NotificationModule [JavaFX Application Thread] Connected and data loaded successfully
+2026-04-17 21:32:00 INFO m.NotificationModule [JavaFX Application Thread] Автоматически подключено к Polymarket
+2026-04-17 21:32:03 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] HOVER ON — style: -fx-background-color: #1BB394;-fx-text-fill: white;-fx-cursor: hand;-fx-padding: 6 10 6 10;-fx-background-radius: 0;-fx-border-radius: 0;-fx-border-width: 0;-fx-background-insets: 0;
+2026-04-17 21:32:03 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] HOVER OFF — style: -fx-background-color: transparent;-fx-text-fill: white;-fx-cursor: hand;-fx-padding: 6 10 6 10;-fx-background-radius: 0;-fx-border-radius: 0;-fx-border-width: 0;-fx-background-insets: 0;
+2026-04-17 21:32:09 INFO m.NotificationModule [JavaFX Application Thread] Скопировано строк лога: 6
+2026-04-17 21:32:28 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] HOVER ON — style: -fx-background-color: #1BB394;-fx-text-fill: white;-fx-cursor: hand;-fx-padding: 6 10 6 10;-fx-background-radius: 0;-fx-border-radius: 0;-fx-border-width: 0;-fx-background-insets: 0;
+2026-04-17 21:32:28 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] HOVER OFF — style: -fx-background-color: transparent;-fx-text-fill: white;-fx-cursor: hand;-fx-padding: 6 10 6 10;-fx-background-radius: 0;-fx-border-radius: 0;-fx-border-width: 0;-fx-background-insets: 0;
+2026-04-17 21:40:37 ERROR m.NotificationModule [JavaFX Application Thread] Error during Create bot window initializing: 
+
+2026-04-17 21:40:46 INFO m.NotificationModule [JavaFX Application Thread] Скопировано строк лога: 8
+2026-04-17 21:58:44 INFO c.a.a.b.g.BNGridBot [main] Launching the app...
+2026-04-17 21:58:50 ERROR m.NotificationModule [JavaFX Application Thread] Аккаунт 1: Controller value already specified.
+file:/Users/beliytm/Desktop/Polymarket/target/bn_grid_bot-1.0-SNAPSHOT-jar-with-dependencies.jar!/com/alex/andreiev/bn/gridbot/main.fxml:30
+
+2026-04-17 22:02:07 INFO c.a.a.b.g.BNGridBot [main] Launching the app...
+2026-04-17 22:02:12 ERROR m.NotificationModule [JavaFX Application Thread] Аккаунт 1: Controller value already specified.
+file:/Users/beliytm/Desktop/Polymarket/target/bn_grid_bot-1.0-SNAPSHOT-jar-with-dependencies.jar!/com/alex/andreiev/bn/gridbot/main.fxml:30
+
+2026-04-17 22:04:37 INFO c.a.a.b.g.BNGridBot [main] Launching the app...
+2026-04-17 22:04:43 INFO o.h.Version [JavaFX Application Thread] HHH000412: Hibernate ORM core version [WORKING]
+2026-04-17 22:04:43 INFO o.h.c.i.RegionFactoryInitiator [JavaFX Application Thread] HHH000026: Second-level cache disabled
+2026-04-17 22:04:43 INFO o.h.e.j.c.i.ConnectionProviderInitiator [JavaFX Application Thread] HHH000130: Instantiating explicit connection provider: com.zaxxer.hikari.hibernate.HikariConnectionProvider
+2026-04-17 22:04:44 INFO o.h.e.t.j.p.i.JtaPlatformInitiator [JavaFX Application Thread] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-17 22:04:44 INFO m.MainControllerModule [JavaFX Application Thread] Creating interactive statistic table with ObservableList
+2026-04-17 22:04:44 INFO m.MainControllerModule [JavaFX Application Thread] Interactive statistic table initialized
+2026-04-17 22:04:44 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Initial style applied: -fx-background-color: transparent;-fx-text-fill: white;-fx-cursor: hand;-fx-padding: 6 10 6 10;-fx-background-radius: 0;-fx-border-radius: 0;-fx-border-width: 0;-fx-background-insets: 0;
+2026-04-17 22:04:44 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Button ID: telegramBtn, Parent: HBox@5f1f98dd
+2026-04-17 22:04:44 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Hover handlers registered successfully
+2026-04-17 22:04:44 INFO m.StylesModule [JavaFX Application Thread] [StylesModule] Applying global styles to scene: javafx.scene.Scene@6e04129c
+2026-04-17 22:04:44 INFO m.StylesModule [JavaFX Application Thread] [StylesModule] globalStyle contains telegramBtn: true
+2026-04-17 22:04:44 INFO m.StylesModule [JavaFX Application Thread] [StylesModule] Total stylesheets on scene: 2
+2026-04-17 22:04:44 INFO m.StylesModule [JavaFX Application Thread] [StylesModule] All styles applied successfully
+2026-04-17 22:04:45 INFO o.h.c.i.RegionFactoryInitiator [JavaFX Application Thread] HHH000026: Second-level cache disabled
+2026-04-17 22:04:45 INFO o.h.e.j.c.i.ConnectionProviderInitiator [JavaFX Application Thread] HHH000130: Instantiating explicit connection provider: com.zaxxer.hikari.hibernate.HikariConnectionProvider
+2026-04-17 22:04:45 INFO o.h.e.t.j.p.i.JtaPlatformInitiator [JavaFX Application Thread] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-17 22:04:45 INFO m.MainControllerModule [JavaFX Application Thread] Creating interactive statistic table with ObservableList
+2026-04-17 22:04:45 INFO m.MainControllerModule [JavaFX Application Thread] Interactive statistic table initialized
+2026-04-17 22:04:45 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Initial style applied: -fx-background-color: transparent;-fx-text-fill: white;-fx-cursor: hand;-fx-padding: 6 10 6 10;-fx-background-radius: 0;-fx-border-radius: 0;-fx-border-width: 0;-fx-background-insets: 0;
+2026-04-17 22:04:45 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Button ID: telegramBtn, Parent: HBox@6852680c
+2026-04-17 22:04:45 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Hover handlers registered successfully
+2026-04-17 22:04:45 INFO m.NotificationModule [JavaFX Application Thread] Подключение к Polymarket (попытка 1/3)...
+2026-04-17 22:04:45 INFO m.NotificationModule [JavaFX Application Thread] Подключение к Polymarket CLOB...
+2026-04-17 22:04:56 INFO m.ReportServiceModule [ForkJoinPool.commonPool-worker-1] UI logs cleanup service started - cleanup every hour
+2026-04-17 22:04:56 INFO m.NotificationModule [JavaFX Application Thread] Polymarket: сессия и рынки загружены
+2026-04-17 22:04:56 INFO m.NotificationModule [JavaFX Application Thread] Connected and data loaded successfully
+2026-04-17 22:04:56 INFO m.NotificationModule [JavaFX Application Thread] Автоматически подключено к Polymarket
+2026-04-17 22:18:14 INFO m.NotificationModule [JavaFX Application Thread] All bots have been stopped
+2026-04-17 22:18:14 INFO c.a.a.b.g.s.OrderService [JavaFX Application Thread] Shutdown Order Service
+2026-04-17 22:18:14 INFO m.ReportServiceModule [JavaFX Application Thread] Shutting down Report Service
+2026-04-17 22:18:14 INFO m.NotificationModule [JavaFX Application Thread] Отключено от Polymarket
+2026-04-17 22:18:14 INFO m.NotificationModule [JavaFX Application Thread] Отключено от Polymarket
+2026-04-17 22:18:18 INFO c.a.a.b.g.BNGridBot [main] Launching the app...
+2026-04-17 22:18:23 INFO c.a.a.b.g.c.DualAccountShellController [JavaFX Application Thread] [DualAccountShell] initialize: splitPane=true, pane1=true, pane2=true
+2026-04-17 22:18:23 INFO c.a.a.b.g.c.DualAccountShellController [JavaFX Application Thread] [DualAccountShell] embedMain start: primary=true db=db/.db targetSize=0.0x0.0
+2026-04-17 22:18:23 INFO o.h.Version [JavaFX Application Thread] HHH000412: Hibernate ORM core version [WORKING]
+2026-04-17 22:18:23 INFO o.h.c.i.RegionFactoryInitiator [JavaFX Application Thread] HHH000026: Second-level cache disabled
+2026-04-17 22:18:23 INFO o.h.e.j.c.i.ConnectionProviderInitiator [JavaFX Application Thread] HHH000130: Instantiating explicit connection provider: com.zaxxer.hikari.hibernate.HikariConnectionProvider
+2026-04-17 22:18:24 INFO o.h.e.t.j.p.i.JtaPlatformInitiator [JavaFX Application Thread] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-17 22:18:24 INFO m.MainControllerModule [JavaFX Application Thread] [MainController] ConnectionManager ready db=db/.db connected=false
+2026-04-17 22:18:25 INFO m.MainControllerModule [JavaFX Application Thread] Creating interactive statistic table with ObservableList
+2026-04-17 22:18:25 INFO m.MainControllerModule [JavaFX Application Thread] Interactive statistic table initialized
+2026-04-17 22:18:25 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Initial style applied: -fx-background-color: transparent;-fx-text-fill: white;-fx-cursor: hand;-fx-padding: 6 10 6 10;-fx-background-radius: 0;-fx-border-radius: 0;-fx-border-width: 0;-fx-background-insets: 0;
+2026-04-17 22:18:25 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Button ID: telegramBtn, Parent: HBox@31ea1d3f
+2026-04-17 22:18:25 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Hover handlers registered successfully
+2026-04-17 22:18:25 INFO m.StylesModule [JavaFX Application Thread] [StylesModule] Applying global styles to scene: javafx.scene.Scene@6ef63293
+2026-04-17 22:18:25 INFO m.StylesModule [JavaFX Application Thread] [StylesModule] globalStyle contains telegramBtn: true
+2026-04-17 22:18:25 INFO m.StylesModule [JavaFX Application Thread] [StylesModule] Total stylesheets on scene: 2
+2026-04-17 22:18:25 INFO m.StylesModule [JavaFX Application Thread] [StylesModule] All styles applied successfully
+2026-04-17 22:18:25 INFO m.MainControllerModule [JavaFX Application Thread] [MainController] attemptAutoConnect db=db/.db
+2026-04-17 22:18:25 INFO c.a.a.b.g.c.DualAccountShellController [JavaFX Application Thread] [DualAccountShell] embedMain done: primary=true db=db/.db loaded layoutBounds w=683.0 h=761.0 target w=683.0 h=761.0
+2026-04-17 22:18:25 INFO c.a.a.b.g.c.DualAccountShellController [JavaFX Application Thread] [DualAccountShell] embedMain start: primary=false db=db/secondary.db targetSize=682.0x761.0
+2026-04-17 22:18:25 INFO o.h.c.i.RegionFactoryInitiator [JavaFX Application Thread] HHH000026: Second-level cache disabled
+2026-04-17 22:18:25 INFO o.h.e.j.c.i.ConnectionProviderInitiator [JavaFX Application Thread] HHH000130: Instantiating explicit connection provider: com.zaxxer.hikari.hibernate.HikariConnectionProvider
+2026-04-17 22:18:26 INFO o.h.e.t.j.p.i.JtaPlatformInitiator [JavaFX Application Thread] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-17 22:18:26 INFO m.MainControllerModule [JavaFX Application Thread] [MainController] ConnectionManager ready db=db/secondary.db connected=false
+2026-04-17 22:18:26 INFO m.MainControllerModule [JavaFX Application Thread] Creating interactive statistic table with ObservableList
+2026-04-17 22:18:26 INFO m.MainControllerModule [JavaFX Application Thread] Interactive statistic table initialized
+2026-04-17 22:18:26 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Initial style applied: -fx-background-color: transparent;-fx-text-fill: white;-fx-cursor: hand;-fx-padding: 6 10 6 10;-fx-background-radius: 0;-fx-border-radius: 0;-fx-border-width: 0;-fx-background-insets: 0;
+2026-04-17 22:18:26 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Button ID: telegramBtn, Parent: HBox@6e6992e2
+2026-04-17 22:18:26 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Hover handlers registered successfully
+2026-04-17 22:18:26 INFO m.MainControllerModule [JavaFX Application Thread] [MainController UI] phase=scene_attached db=db/.db scene=true sceneWxH=1400.0x800.0 tbvActiveBots items=0 w=427.0 lvStatus w=1222.0 h=120.0 items=1
+2026-04-17 22:18:26 INFO m.NotificationModule [JavaFX Application Thread] Подключение к Polymarket (попытка 1/3)...
+2026-04-17 22:18:26 INFO m.NotificationModule [JavaFX Application Thread] Подключение к Polymarket CLOB...
+2026-04-17 22:18:26 INFO c.a.a.b.g.c.DualAccountShellController [JavaFX Application Thread] [DualAccountShell] after account1 embed: scene=true shellW=1400.0 shellH=800.0 splitW=1382.0 splitH=786.0 div0=0.5003617945007236 pane1W=683.0 pane2W=682.0
+2026-04-17 22:18:28 INFO m.MainControllerModule [JavaFX Application Thread] [MainController] attemptAutoConnect db=db/secondary.db
+2026-04-17 22:18:28 INFO m.MainControllerModule [JavaFX Application Thread] [MainController UI] phase=scene_attached db=db/secondary.db scene=true sceneWxH=1400.0x800.0 tbvActiveBots items=0 w=427.0 lvStatus w=1222.0 h=120.0 items=1
+2026-04-17 22:18:28 INFO c.a.a.b.g.c.DualAccountShellController [JavaFX Application Thread] [DualAccountShell] embedMain done: primary=false db=db/secondary.db loaded layoutBounds w=682.0 h=761.0 target w=682.0 h=761.0
+2026-04-17 22:18:28 INFO c.a.a.b.g.c.DualAccountShellController [JavaFX Application Thread] [DualAccountShell] after account2 embed: scene=true shellW=1400.0 shellH=800.0 splitW=1382.0 splitH=786.0 div0=0.5003617945007236 pane1W=683.0 pane2W=682.0
+2026-04-17 22:18:34 INFO m.ReportServiceModule [ForkJoinPool.commonPool-worker-1] UI logs cleanup service started - cleanup every hour
+2026-04-17 22:18:34 INFO m.NotificationModule [JavaFX Application Thread] Polymarket: сессия и рынки загружены
+2026-04-17 22:18:34 INFO m.MainControllerModule [JavaFX Application Thread] [MainController] Polymarket connect OK db=db/.db activeBots=0 disabledBots=0
+2026-04-17 22:18:34 INFO m.NotificationModule [JavaFX Application Thread] Connected and data loaded successfully
+2026-04-17 22:18:34 INFO m.NotificationModule [JavaFX Application Thread] Автоматически подключено к Polymarket
+2026-04-17 22:18:34 INFO m.MainControllerModule [JavaFX Application Thread] [MainController UI] phase=after_connect_load_bots db=db/.db scene=true sceneWxH=1400.0x800.0 tbvActiveBots items=0 w=427.0 lvStatus w=1222.0 h=120.0 items=4
+2026-04-17 22:23:36 INFO m.NotificationModule [JavaFX Application Thread] All bots have been stopped
+2026-04-17 22:23:36 INFO c.a.a.b.g.s.OrderService [JavaFX Application Thread] Shutdown Order Service
+2026-04-17 22:23:36 INFO m.ReportServiceModule [JavaFX Application Thread] Shutting down Report Service
+2026-04-17 22:23:36 INFO m.NotificationModule [JavaFX Application Thread] Отключено от Polymarket
+2026-04-17 22:23:36 INFO m.NotificationModule [JavaFX Application Thread] Отключено от Polymarket
+2026-04-17 22:24:41 INFO c.a.a.b.g.BNGridBot [main] Launching the app...
+2026-04-17 22:24:47 INFO c.a.a.b.g.c.DualAccountShellController [JavaFX Application Thread] [DualAccountShell] initialize: splitPane=true, pane1=true, pane2=true
+2026-04-17 22:24:47 INFO c.a.a.b.g.c.DualAccountShellController [JavaFX Application Thread] [DualAccountShell] embedMain start: primary=true db=db/.db targetSize=0.0x0.0
+2026-04-17 22:24:47 INFO o.h.Version [JavaFX Application Thread] HHH000412: Hibernate ORM core version [WORKING]
+2026-04-17 22:24:47 INFO o.h.c.i.RegionFactoryInitiator [JavaFX Application Thread] HHH000026: Second-level cache disabled
+2026-04-17 22:24:47 INFO o.h.e.j.c.i.ConnectionProviderInitiator [JavaFX Application Thread] HHH000130: Instantiating explicit connection provider: com.zaxxer.hikari.hibernate.HikariConnectionProvider
+2026-04-17 22:24:48 INFO o.h.e.t.j.p.i.JtaPlatformInitiator [JavaFX Application Thread] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-17 22:24:48 INFO m.MainControllerModule [JavaFX Application Thread] [MainController] ConnectionManager ready db=db/.db connected=false
+2026-04-17 22:24:48 INFO m.MainControllerModule [JavaFX Application Thread] Creating interactive statistic table with ObservableList
+2026-04-17 22:24:48 INFO m.MainControllerModule [JavaFX Application Thread] Interactive statistic table initialized
+2026-04-17 22:24:48 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Initial style applied: -fx-background-color: transparent;-fx-text-fill: white;-fx-cursor: hand;-fx-padding: 6 10 6 10;-fx-background-radius: 0;-fx-border-radius: 0;-fx-border-width: 0;-fx-background-insets: 0;
+2026-04-17 22:24:48 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Button ID: telegramBtn, Parent: HBox@24de4105
+2026-04-17 22:24:48 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Hover handlers registered successfully
+2026-04-17 22:24:48 INFO c.a.a.b.g.ScreenDiagnostics [JavaFX Application Thread] [Screen] phase=before_show monitorCount=1
+2026-04-17 22:24:48 INFO c.a.a.b.g.ScreenDiagnostics [JavaFX Application Thread] [Screen] #0 primary=true dpi=127.0 bounds(minX,minY,w,h)=(0.0,0.0,1440.0,900.0) visual(minX,minY,w,h)=(0.0,25.0,1440.0,875.0)
+2026-04-17 22:24:48 INFO c.a.a.b.g.ScreenDiagnostics [JavaFX Application Thread] [Screen] initialWindow: visual(maxW,maxH)=(1440.0,875.0) want(pref)=(1400.0,800.0) applied(stageWxH)=(1400.0,800.0) at(x,y)=(20.0,62.5)
+2026-04-17 22:24:48 INFO m.StylesModule [JavaFX Application Thread] [StylesModule] Applying global styles to scene: javafx.scene.Scene@75dc2056
+2026-04-17 22:24:48 INFO m.StylesModule [JavaFX Application Thread] [StylesModule] globalStyle contains telegramBtn: true
+2026-04-17 22:24:48 INFO m.StylesModule [JavaFX Application Thread] [StylesModule] Total stylesheets on scene: 2
+2026-04-17 22:24:48 INFO m.StylesModule [JavaFX Application Thread] [StylesModule] All styles applied successfully
+2026-04-17 22:24:49 INFO m.MainControllerModule [JavaFX Application Thread] [MainController] attemptAutoConnect db=db/.db
+2026-04-17 22:24:49 INFO c.a.a.b.g.c.DualAccountShellController [JavaFX Application Thread] [DualAccountShell] embedMain done: primary=true db=db/.db loaded layoutBounds w=683.0 h=761.0 target w=683.0 h=761.0
+2026-04-17 22:24:49 INFO c.a.a.b.g.c.DualAccountShellController [JavaFX Application Thread] [DualAccountShell] embedMain start: primary=false db=db/secondary.db targetSize=682.0x761.0
+2026-04-17 22:24:49 INFO o.h.c.i.RegionFactoryInitiator [JavaFX Application Thread] HHH000026: Second-level cache disabled
+2026-04-17 22:24:49 INFO o.h.e.j.c.i.ConnectionProviderInitiator [JavaFX Application Thread] HHH000130: Instantiating explicit connection provider: com.zaxxer.hikari.hibernate.HikariConnectionProvider
+2026-04-17 22:24:49 INFO o.h.e.t.j.p.i.JtaPlatformInitiator [JavaFX Application Thread] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-17 22:24:49 INFO m.MainControllerModule [JavaFX Application Thread] [MainController] ConnectionManager ready db=db/secondary.db connected=false
+2026-04-17 22:24:49 INFO m.MainControllerModule [JavaFX Application Thread] Creating interactive statistic table with ObservableList
+2026-04-17 22:24:49 INFO m.MainControllerModule [JavaFX Application Thread] Interactive statistic table initialized
+2026-04-17 22:24:49 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Initial style applied: -fx-background-color: transparent;-fx-text-fill: white;-fx-cursor: hand;-fx-padding: 6 10 6 10;-fx-background-radius: 0;-fx-border-radius: 0;-fx-border-width: 0;-fx-background-insets: 0;
+2026-04-17 22:24:49 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Button ID: telegramBtn, Parent: HBox@5eaed07
+2026-04-17 22:24:49 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Hover handlers registered successfully
+2026-04-17 22:24:49 INFO m.MainControllerModule [JavaFX Application Thread] [MainController UI] phase=scene_attached db=db/.db scene=true sceneWxH=1400.0x800.0 tbvActiveBots items=0 w=427.0 lvStatus w=1222.0 h=120.0 items=1
+2026-04-17 22:24:49 INFO c.a.a.b.g.ScreenDiagnostics [JavaFX Application Thread] [Screen] phase=after_show monitorCount=1
+2026-04-17 22:24:49 INFO c.a.a.b.g.ScreenDiagnostics [JavaFX Application Thread] [Screen] #0 primary=true dpi=127.0 bounds(minX,minY,w,h)=(0.0,0.0,1440.0,900.0) visual(minX,minY,w,h)=(0.0,25.0,1440.0,875.0)
+2026-04-17 22:24:49 INFO c.a.a.b.g.BNGridBot [JavaFX Application Thread] [Screen] after_show stageWxH=1400.0x800.0 at 20.0,63.0 sceneWxH=1400.0x800.0 outputScaleX=2.0 outputScaleY=2.0
+2026-04-17 22:24:49 INFO m.NotificationModule [JavaFX Application Thread] Подключение к Polymarket (попытка 1/3)...
+2026-04-17 22:24:49 INFO m.NotificationModule [JavaFX Application Thread] Подключение к Polymarket CLOB...
+2026-04-17 22:24:49 INFO c.a.a.b.g.c.DualAccountShellController [JavaFX Application Thread] [DualAccountShell] after account1 embed: scene=true shellW=1400.0 shellH=800.0 splitW=1382.0 splitH=786.0 div0=0.5003617945007236 pane1W=683.0 pane2W=682.0
+2026-04-17 22:24:51 INFO m.MainControllerModule [JavaFX Application Thread] [MainController] attemptAutoConnect db=db/secondary.db
+2026-04-17 22:24:51 INFO m.MainControllerModule [JavaFX Application Thread] [MainController UI] phase=scene_attached db=db/secondary.db scene=true sceneWxH=1400.0x800.0 tbvActiveBots items=0 w=427.0 lvStatus w=1222.0 h=120.0 items=1
+2026-04-17 22:24:51 INFO c.a.a.b.g.c.DualAccountShellController [JavaFX Application Thread] [DualAccountShell] embedMain done: primary=false db=db/secondary.db loaded layoutBounds w=682.0 h=761.0 target w=682.0 h=761.0
+2026-04-17 22:24:51 INFO c.a.a.b.g.c.DualAccountShellController [JavaFX Application Thread] [DualAccountShell] after account2 embed: scene=true shellW=1400.0 shellH=800.0 splitW=1382.0 splitH=786.0 div0=0.5003617945007236 pane1W=683.0 pane2W=682.0
+2026-04-17 22:25:00 INFO m.ReportServiceModule [ForkJoinPool.commonPool-worker-1] UI logs cleanup service started - cleanup every hour
+2026-04-17 22:25:00 INFO m.NotificationModule [JavaFX Application Thread] Polymarket: сессия и рынки загружены
+2026-04-17 22:25:00 INFO m.MainControllerModule [JavaFX Application Thread] [MainController] Polymarket connect OK db=db/.db activeBots=0 disabledBots=0
+2026-04-17 22:25:00 INFO m.NotificationModule [JavaFX Application Thread] Connected and data loaded successfully
+2026-04-17 22:25:00 INFO m.NotificationModule [JavaFX Application Thread] Автоматически подключено к Polymarket
+2026-04-17 22:25:00 INFO m.MainControllerModule [JavaFX Application Thread] [MainController UI] phase=after_connect_load_bots db=db/.db scene=true sceneWxH=1400.0x800.0 tbvActiveBots items=0 w=427.0 lvStatus w=1222.0 h=120.0 items=4
+2026-04-17 22:29:03 INFO m.NotificationModule [JavaFX Application Thread] All bots have been stopped
+2026-04-17 22:29:03 INFO c.a.a.b.g.s.OrderService [JavaFX Application Thread] Shutdown Order Service
+2026-04-17 22:29:03 INFO m.ReportServiceModule [JavaFX Application Thread] Shutting down Report Service
+2026-04-17 22:29:03 INFO m.NotificationModule [JavaFX Application Thread] Отключено от Polymarket
+2026-04-17 22:29:03 INFO m.NotificationModule [JavaFX Application Thread] Отключено от Polymarket
+2026-04-17 22:29:16 INFO c.a.a.b.g.BNGridBot [main] Launching the app...
+2026-04-17 22:29:21 INFO c.a.a.b.g.c.DualAccountShellController [JavaFX Application Thread] [DualAccountShell] initialize: splitPane=true, pane1=true, pane2=true
+2026-04-17 22:29:21 INFO c.a.a.b.g.c.DualAccountShellController [JavaFX Application Thread] [DualAccountShell] embedMain start: primary=true db=db/.db targetSize=0.0x0.0
+2026-04-17 22:29:21 INFO o.h.Version [JavaFX Application Thread] HHH000412: Hibernate ORM core version [WORKING]
+2026-04-17 22:29:21 INFO o.h.c.i.RegionFactoryInitiator [JavaFX Application Thread] HHH000026: Second-level cache disabled
+2026-04-17 22:29:21 INFO o.h.e.j.c.i.ConnectionProviderInitiator [JavaFX Application Thread] HHH000130: Instantiating explicit connection provider: com.zaxxer.hikari.hibernate.HikariConnectionProvider
+2026-04-17 22:29:22 INFO o.h.e.t.j.p.i.JtaPlatformInitiator [JavaFX Application Thread] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-17 22:29:22 INFO m.MainControllerModule [JavaFX Application Thread] [MainController] ConnectionManager ready db=db/.db connected=false
+2026-04-17 22:29:22 INFO m.MainControllerModule [JavaFX Application Thread] Creating interactive statistic table with ObservableList
+2026-04-17 22:29:22 INFO m.MainControllerModule [JavaFX Application Thread] Interactive statistic table initialized
+2026-04-17 22:29:22 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Initial style applied: -fx-background-color: transparent;-fx-text-fill: white;-fx-cursor: hand;-fx-padding: 6 10 6 10;-fx-background-radius: 0;-fx-border-radius: 0;-fx-border-width: 0;-fx-background-insets: 0;
+2026-04-17 22:29:22 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Button ID: telegramBtn, Parent: HBox@891ba1f
+2026-04-17 22:29:22 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Hover handlers registered successfully
+2026-04-17 22:29:22 INFO c.a.a.b.g.ScreenDiagnostics [JavaFX Application Thread] [Screen] phase=before_show monitorCount=1
+2026-04-17 22:29:22 INFO c.a.a.b.g.ScreenDiagnostics [JavaFX Application Thread] [Screen] #0 primary=true dpi=127.0 bounds(minX,minY,w,h)=(0.0,0.0,1440.0,900.0) visual(minX,minY,w,h)=(0.0,25.0,1440.0,875.0)
+2026-04-17 22:29:22 INFO c.a.a.b.g.ScreenDiagnostics [JavaFX Application Thread] [Screen] initialWindow: visual(maxW,maxH)=(1440.0,875.0) want(pref)=(1400.0,800.0) applied(stageWxH)=(1400.0,800.0) at(x,y)=(20.0,62.5)
+2026-04-17 22:29:22 INFO m.StylesModule [JavaFX Application Thread] [StylesModule] Applying global styles to scene: javafx.scene.Scene@223cb7d4
+2026-04-17 22:29:22 INFO m.StylesModule [JavaFX Application Thread] [StylesModule] globalStyle contains telegramBtn: true
+2026-04-17 22:29:22 INFO m.StylesModule [JavaFX Application Thread] [StylesModule] Total stylesheets on scene: 2
+2026-04-17 22:29:22 INFO m.StylesModule [JavaFX Application Thread] [StylesModule] All styles applied successfully
+2026-04-17 22:29:23 INFO m.MainControllerModule [JavaFX Application Thread] [MainController] attemptAutoConnect db=db/.db
+2026-04-17 22:29:23 INFO c.a.a.b.g.c.DualAccountShellController [JavaFX Application Thread] [DualAccountShell] embedMain done: primary=true db=db/.db loaded layoutBounds w=683.0 h=761.0 target w=683.0 h=761.0
+2026-04-17 22:29:23 INFO c.a.a.b.g.c.DualAccountShellController [JavaFX Application Thread] [DualAccountShell] embedMain start: primary=false db=db/secondary.db targetSize=682.0x761.0
+2026-04-17 22:29:23 INFO o.h.c.i.RegionFactoryInitiator [JavaFX Application Thread] HHH000026: Second-level cache disabled
+2026-04-17 22:29:23 INFO o.h.e.j.c.i.ConnectionProviderInitiator [JavaFX Application Thread] HHH000130: Instantiating explicit connection provider: com.zaxxer.hikari.hibernate.HikariConnectionProvider
+2026-04-17 22:29:23 INFO o.h.e.t.j.p.i.JtaPlatformInitiator [JavaFX Application Thread] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-04-17 22:29:23 INFO m.MainControllerModule [JavaFX Application Thread] [MainController] ConnectionManager ready db=db/secondary.db connected=false
+2026-04-17 22:29:23 INFO m.MainControllerModule [JavaFX Application Thread] Creating interactive statistic table with ObservableList
+2026-04-17 22:29:23 INFO m.MainControllerModule [JavaFX Application Thread] Interactive statistic table initialized
+2026-04-17 22:29:23 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Initial style applied: -fx-background-color: transparent;-fx-text-fill: white;-fx-cursor: hand;-fx-padding: 6 10 6 10;-fx-background-radius: 0;-fx-border-radius: 0;-fx-border-width: 0;-fx-background-insets: 0;
+2026-04-17 22:29:23 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Button ID: telegramBtn, Parent: HBox@40ade6de
+2026-04-17 22:29:23 INFO c.a.a.b.g.c.MainController [JavaFX Application Thread] [TelegramBtn] Hover handlers registered successfully
+2026-04-17 22:29:23 INFO c.a.a.b.g.UiRootFitScaler [JavaFX Application Thread] [UiFit] initial scale=1.0 (host 1400.0x800.0, design pref 1400.0x800.0)
+2026-04-17 22:29:23 INFO m.MainControllerModule [JavaFX Application Thread] [MainController UI] phase=scene_attached db=db/.db scene=true sceneWxH=1400.0x800.0 tbvActiveBots items=0 w=427.0 lvStatus w=1222.0 h=120.0 items=1
+2026-04-17 22:29:23 INFO c.a.a.b.g.ScreenDiagnostics [JavaFX Application Thread] [Screen] phase=after_show monitorCount=1
+2026-04-17 22:29:23 INFO c.a.a.b.g.ScreenDiagnostics [JavaFX Application Thread] [Screen] #0 primary=true dpi=127.0 bounds(minX,minY,w,h)=(0.0,0.0,1440.0,900.0) visual(minX,minY,w,h)=(0.0,25.0,1440.0,875.0)
+2026-04-17 22:29:23 INFO c.a.a.b.g.BNGridBot [JavaFX Application Thread] [Screen] after_show stageWxH=1400.0x800.0 at 20.0,63.0 sceneWxH=1400.0x800.0 outputScaleX=2.0 outputScaleY=2.0
+2026-04-17 22:29:23 INFO m.NotificationModule [JavaFX Application Thread] Подключение к Polymarket (попытка 1/3)...
+2026-04-17 22:29:23 INFO m.NotificationModule [JavaFX Application Thread] Подключение к Polymarket CLOB...
+2026-04-17 22:29:23 INFO c.a.a.b.g.c.DualAccountShellController [JavaFX Application Thread] [DualAccountShell] after account1 embed: scene=true shellW=1400.0 shellH=800.0 splitW=1382.0 splitH=786.0 div0=0.5003617945007236 pane1W=683.0 pane2W=682.0
+2026-04-17 22:29:26 INFO m.MainControllerModule [JavaFX Application Thread] [MainController] attemptAutoConnect db=db/secondary.db
+2026-04-17 22:29:26 INFO m.MainControllerModule [JavaFX Application Thread] [MainController UI] phase=scene_attached db=db/secondary.db scene=true sceneWxH=1400.0x800.0 tbvActiveBots items=0 w=427.0 lvStatus w=1222.0 h=120.0 items=1
+2026-04-17 22:29:26 INFO c.a.a.b.g.c.DualAccountShellController [JavaFX Application Thread] [DualAccountShell] embedMain done: primary=false db=db/secondary.db loaded layoutBounds w=682.0 h=761.0 target w=682.0 h=761.0
+2026-04-17 22:29:26 INFO c.a.a.b.g.c.DualAccountShellController [JavaFX Application Thread] [DualAccountShell] after account2 embed: scene=true shellW=1400.0 shellH=800.0 splitW=1382.0 splitH=786.0 div0=0.5003617945007236 pane1W=683.0 pane2W=682.0
+2026-04-17 22:29:35 INFO m.ReportServiceModule [ForkJoinPool.commonPool-worker-1] UI logs cleanup service started - cleanup every hour
+2026-04-17 22:29:35 INFO m.NotificationModule [JavaFX Application Thread] Polymarket: сессия и рынки загружены
+2026-04-17 22:29:35 INFO m.MainControllerModule [JavaFX Application Thread] [MainController] Polymarket connect OK db=db/.db activeBots=0 disabledBots=0
+2026-04-17 22:29:35 INFO m.NotificationModule [JavaFX Application Thread] Connected and data loaded successfully
+2026-04-17 22:29:35 INFO m.NotificationModule [JavaFX Application Thread] Автоматически подключено к Polymarket
+2026-04-17 22:29:35 INFO m.MainControllerModule [JavaFX Application Thread] [MainController UI] phase=after_connect_load_bots db=db/.db scene=true sceneWxH=1400.0x800.0 tbvActiveBots items=0 w=427.0 lvStatus w=1222.0 h=120.0 items=4
+2026-04-17 22:30:29 INFO m.NotificationModule [JavaFX Application Thread] All bots have been stopped
+2026-04-17 22:30:29 INFO c.a.a.b.g.s.OrderService [JavaFX Application Thread] Shutdown Order Service
+2026-04-17 22:30:29 INFO m.ReportServiceModule [JavaFX Application Thread] Shutting down Report Service
+2026-04-17 22:30:29 INFO m.NotificationModule [JavaFX Application Thread] Отключено от Polymarket
+2026-04-17 22:30:29 INFO m.NotificationModule [JavaFX Application Thread] Отключено от Polymarket

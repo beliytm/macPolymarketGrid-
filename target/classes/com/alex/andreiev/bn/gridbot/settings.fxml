@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<GridPane hgap="10.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" vgap="10.0" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1">
+   <columnConstraints>
+       <ColumnConstraints />
+       <ColumnConstraints fillWidth="false" />
+   </columnConstraints>
+   <rowConstraints>
+       <RowConstraints minHeight="10.0" prefHeight="30.0" />
+       <RowConstraints minHeight="10.0" prefHeight="30.0" />
+       <RowConstraints minHeight="10.0" prefHeight="30.0" />
+       <RowConstraints minHeight="10.0" prefHeight="30.0" />
+       <RowConstraints minHeight="10.0" prefHeight="30.0" />
+       <RowConstraints minHeight="10.0" prefHeight="30.0" />
+   </rowConstraints>
+   <padding>
+       <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+   </padding>
+   <Label text="Wallet seed phrase (12/24 words):" textOverrun="CLIP" GridPane.rowIndex="0" />
+   <TextField id="txtFldBnSecretKey" fx:id="txtFldBnSecretKey" minWidth="300.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+   <Label minWidth="-Infinity" text="Bot price check timeout:" GridPane.rowIndex="1" />
+   <Label minWidth="-Infinity" text="Order status check timeout:" GridPane.rowIndex="2" />
+
+
+<HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+    <TextField id="txtFldBotPriceCheckTimeout" fx:id="txtFldBotPriceCheckTimeout" prefWidth="100.0" />
+    <Label text="ms" />
+    <Label fx:id="helpBotTimeout" />
+</HBox>
+
+
+<HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+    <TextField id="txtFldOrderStatusCheckTimeout" fx:id="txtFldOrderStatusCheckTimeout" prefWidth="100.0" />
+    <Label text="ms" />
+    <Label fx:id="helpOrderTimeout" />
+</HBox>
+
+   <Label text="Сеть / USDC (CLOB):" wrapText="true" GridPane.rowIndex="3" GridPane.valignment="TOP" />
+   <VBox alignment="CENTER_LEFT" spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+      <Label fx:id="lblPolyNetwork" wrapText="true" maxWidth="360.0" />
+      <Label fx:id="lblPolyBalance" wrapText="true" maxWidth="360.0" />
+      <Button fx:id="btnRefreshPolyBalance" mnemonicParsing="false" onAction="#onRefreshPolyBalanceClick" text="Обновить баланс" />
+   </VBox>
+
+   <HBox alignment="CENTER_LEFT" spacing="15.0" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.rowIndex="4">
+       <Button id="btnOk" minWidth="70.0" mnemonicParsing="false" onAction="#onOkClick" prefWidth="70.0" text="Ok" />
+       <Button id="btnCancel" minWidth="70.0" mnemonicParsing="false" onAction="#onCloseClick" prefWidth="70.0" text="Cancel" />
+   </HBox>
+</GridPane>

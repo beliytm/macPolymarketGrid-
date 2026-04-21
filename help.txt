@@ -1,0 +1,5 @@
+cd /Users/beliytm/Desktop/Polymarket
+
+mvn package -DskipTests
+
+mvn javafx:run

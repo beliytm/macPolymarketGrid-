@@ -1,0 +1,9 @@
+{
+  "name": "polymarket-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@polymarket/clob-client-v2": "^1.0.0"
+  }
+}

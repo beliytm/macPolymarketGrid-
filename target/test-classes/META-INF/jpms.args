@@ -1,0 +1,4 @@
+--patch-module
+com.alex.andreiev.bn.gridbot=_
+--add-reads
+com.alex.andreiev.bn.gridbot=ALL-UNNAMED
